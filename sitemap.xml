@@ -824,11 +824,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://407.fyi/venue/nomikai.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://407.fyi/venue/norigami.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -2159,11 +2154,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://407.fyi/venue/broken-strings-brewery.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://407.fyi/venue/clean-eatz.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -3154,11 +3144,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://407.fyi/venue/4-hens-creole-kitchen.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://407.fyi/venue/cfh-orlando.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -3929,3 +3914,18 @@
     <priority>0.6</priority>
   </url>
 
+  <url>
+    <loc>https://407.fyi/venue/chaska.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://407.fyi/venue/los-primos-bar-kitchen.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://407.fyi/venue/parramore-market.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>

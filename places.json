@@ -2211,36 +2211,6 @@
    "photo": true
   },
   {
-   "id": "nomikai",
-   "name": "Nomikai by Sushi Saint",
-   "category": "Japanese & sushi",
-   "district": "ICON Park",
-   "zone": "universal-idrive",
-   "address": "8371 International Dr Ste 60, Orlando, FL 32819",
-   "lat": 28.4432,
-   "lng": -81.4687,
-   "price": "$$$",
-   "tags": [
-    "convention",
-    "dining",
-    "japanese",
-    "universal-idrive"
-   ],
-   "description": "Chef Michael Collantes brings his celebratory style to ICON Park, energetic and refined, with sushi guests call fresh and immaculate. The omakase platter anchors the table, joined by hamachi truffle potato, salmon aguachile, miso black cod and shareable showpieces like the dry-aged tomahawk and lobster noodles. Guests say you forget you are in ICON Park once you settle in, and prices run steep, so treat it as the splurge it aims to be.",
-   "added": "2026-refresh",
-   "primary": "eat",
-   "occasions": [
-    "convention"
-   ],
-   "categoryDetail": "Sushi",
-   "district_id": "i-drive",
-   "dayparts": [
-    "dinner"
-   ],
-   "instagram": "https://www.instagram.com/nomikai.fl",
-   "photo": true
-  },
-  {
    "id": "norigami",
    "name": "Norigami",
    "category": "Japanese & sushi",
@@ -9558,36 +9528,6 @@
    "photo": true
   },
   {
-   "id": "broken-strings-brewery",
-   "name": "Broken Strings Taproom",
-   "category": "Breweries",
-   "district": "Downtown",
-   "address": "Broken Strings Brewery, 1012 W Church St, Orlando, FL 32805-2216",
-   "lat": 28.53953,
-   "lng": -81.39385,
-   "price": "$$",
-   "tags": [
-    "dining",
-    "drinks",
-    "groups"
-   ],
-   "description": "Music-first taproom on West Church Street, walls covered in murals of legends and a sister brewery sharing the roof. Reborn under new local ownership, it pours playful house beers like Penny Layne strawberry blonde, Purple Mane pale ale, and Liquid Vinyl, while guests single out the sours and the unique IPAs. It is a no-frills neighborhood room, pet friendly, where the pint comes with a stage.",
-   "zone": "other",
-   "added": "2026-of-scan",
-   "primary": "drink",
-   "occasions": [
-    "friends"
-   ],
-   "categoryDetail": "Brewery",
-   "district_id": "downtown",
-   "dayparts": [
-    "lunch",
-    "dinner",
-    "late"
-   ],
-   "instagram": "https://www.instagram.com/brokenstringstaproom"
-  },
-  {
    "id": "clean-eatz",
    "name": "Clean Eatz",
    "category": "Restaurants",
@@ -9702,9 +9642,9 @@
    "name": "Black Magic Pizza",
    "category": "Pizza",
    "district": "Milk District",
-   "address": "Black Magic Pizza, 121 N Bumby Ave, Orlando, FL 32803",
-   "lat": 28.54489,
-   "lng": -81.35169,
+   "address": "Black Magic Pizza, 207 N Bumby Ave, Orlando, FL 32803",
+   "lat": 28.54541,
+   "lng": -81.35157,
    "price": "$$",
    "tags": [
     "dining"
@@ -15060,40 +15000,6 @@
     "lunch",
     "dinner"
    ]
-  },
-  {
-   "added": "2026-inkind",
-   "address": "1412 Alden Rd, Orlando, FL 32803",
-   "category": "Restaurants",
-   "categoryDetail": "Creole Kitchen",
-   "description": "Inside City Food Hall, chill and soulful cooking with a NOLA spirit, music in the air, and seasoning guests call out of this world. The chicken and croffles with hot honey lead, with gumbo ramen, a Bourbon Street po'boy, and shrimp and grits in smoked gouda grits close behind. Beignets and N'awlins bread pudding finish the stall's generous, assured take on New Orleans comfort.",
-   "district": "Ivanhoe Village",
-   "id": "4-hens-creole-kitchen",
-   "inkind_note": "Stall 5 in City Food Hall Orlando; inKind partner listings live inside the mobile app and are not indexed by public web search, so this listing could not be confirmed from the public web.",
-   "inkind_verified": false,
-   "lat": 28.56454,
-   "lng": -81.37225,
-   "name": "4 Hens Creole Kitchen",
-   "price": "$$",
-   "primary": "eat",
-   "tags": [
-    "brunch",
-    "creole",
-    "dining",
-    "food-hall",
-    "ivanhoe-village"
-   ],
-   "zone": "mills-50",
-   "district_id": "ivanhoe-village",
-   "occasions": [
-    "friends"
-   ],
-   "dayparts": [
-    "brunch",
-    "lunch",
-    "dinner"
-   ],
-   "instagram": "https://www.instagram.com/4hensorlando"
   },
   {
    "added": "2026-inkind",
@@ -20819,6 +20725,118 @@
    ],
    "instagram": "https://www.instagram.com/mibanderasupermarketfl",
    "added": "2026-freshness-nov"
+  },
+  {
+   "id": "chaska",
+   "name": "Chaska",
+   "category": "Restaurants",
+   "district": "South Orlando",
+   "zone": null,
+   "address": "8379 S John Young Pkwy, Orlando, FL 32819",
+   "lat": 28.44418,
+   "lng": -81.42602,
+   "price": "$",
+   "tags": [
+    "pakistani",
+    "halal",
+    "zabiha",
+    "street-food",
+    "chaat",
+    "paratha",
+    "bun-kabab",
+    "chopped cheese",
+    "koyla brothers",
+    "south john young",
+    "counter service",
+    "quick lunch",
+    "2026-freshness-dec"
+   ],
+   "description": "Chaska is the South Orlando counter from the Koyla Brothers, a Pakistani street food spot in the former Shoufi Mahfi space on South John Young Parkway, and the whole menu is halal. The room runs on chaat, paratha rolls and bun kababs, with a desi chopped cheese that pulls its own crowd. It reads as a fast, casual stop, but the flavors land like a place that has been at it for years.",
+   "added": null,
+   "primary": "eat",
+   "district_id": "south-orlando",
+   "occasions": [
+    "family",
+    "friends",
+    "solo"
+   ],
+   "dayparts": [
+    "lunch",
+    "dinner"
+   ]
+  },
+  {
+   "id": "los-primos-bar-kitchen",
+   "name": "Los Primos Bar & Kitchen",
+   "category": "Latin & Caribbean",
+   "district": "Oviedo",
+   "zone": null,
+   "address": "3100 Alafaya Trl, Oviedo, FL 32765",
+   "lat": 28.62373,
+   "lng": -81.20844,
+   "price": "$$",
+   "tags": [
+    "latin american",
+    "peruvian",
+    "ceviche",
+    "picanha",
+    "hamburguesas",
+    "full bar",
+    "alafaya",
+    "ucf",
+    "family dinner",
+    "2026-freshness-dec"
+   ],
+   "description": "Los Primos Bar and Kitchen is Oviedo's Latin American table on Alafaya Trail, in the space La Fiesta held for years, and it aims wider than any single flag. The menu runs from hamburguesas and sandwiches to ceviche and picanha, with a full bar behind it. It gives the UCF side of Oviedo a proper sit-down Latin room, the kind of place a family can land on without a plan.",
+   "added": null,
+   "primary": "eat",
+   "district_id": "oviedo",
+   "occasions": [
+    "family",
+    "friends",
+    "date"
+   ],
+   "dayparts": [
+    "lunch",
+    "dinner"
+   ]
+  },
+  {
+   "id": "parramore-market",
+   "name": "Parramore Market",
+   "category": "Markets & shops",
+   "district": "Downtown",
+   "zone": null,
+   "address": "536 N Westmoreland Dr Ste 105, Orlando, FL 32805",
+   "lat": 28.55061,
+   "lng": -81.39347,
+   "price": "$",
+   "tags": [
+    "grocery",
+    "micro grocery",
+    "market",
+    "fresh food",
+    "produce",
+    "staples",
+    "parramore",
+    "desire foundation",
+    "food desert",
+    "neighborhood",
+    "2026-freshness-dec"
+   ],
+   "description": "Parramore Market is Orlando's first micro grocery, a small registered-shopper store on North Westmoreland Drive in Parramore run by The Desire Foundation. It opened in October 2026 to close a food desert gap, stocking fresh food and daily staples at a scale the neighborhood can walk to. Small room, serious purpose: this is the grocery run Parramore did not have.",
+   "added": null,
+   "primary": "shop",
+   "district_id": "downtown",
+   "occasions": [
+    "family",
+    "friends",
+    "solo"
+   ],
+   "dayparts": [
+    "morning",
+    "afternoon"
+   ]
   }
  ],
  "sovrn": {
