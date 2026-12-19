@@ -289,39 +289,6 @@
    "photo": true
   },
   {
-   "id": "blue-man-group",
-   "name": "Blue Man Group",
-   "category": "Attractions",
-   "district": "ICON Park",
-   "zone": "universal-idrive",
-   "address": "Blue Man Theater at ICON Park, 8390 Universal Blvd, Orlando, FL 32819",
-   "lat": 28.4432,
-   "lng": -81.4687,
-   "price": "$$$",
-   "tags": [
-    "convention",
-    "dining",
-    "family",
-    "live-show",
-    "nightlife-live",
-    "universal-idrive"
-   ],
-   "description": "Three blue performers, no words, and a room full of paint drums, PVC pipe instruments, and giant balloons over the crowd. The custom theater at ICON Park keeps it loud, colorful, and interactive, the kind of all-ages chaos where guests leave saying their faces hurt from laughing.",
-   "added": "2026-refresh-youtube",
-   "approx_coords": true,
-   "primary": "do",
-   "occasions": [
-    "convention",
-    "family"
-   ],
-   "categoryDetail": "Live Show",
-   "district_id": "i-drive",
-   "dayparts": [
-    "lunch",
-    "dinner"
-   ]
-  },
-  {
    "id": "bombay-street",
    "name": "Bombay Street Kitchen",
    "category": "Indian",
@@ -6017,7 +5984,7 @@
   },
   {
    "id": "the-grove-bar-kitchen",
-   "name": "The Grove Bar + Kitchen",
+   "name": "Grove House Floridian Fare",
    "category": "American",
    "district": "Winter Park",
    "address": "480 N Orlando Ave C-134, Winter Park, FL 32789",
@@ -6027,10 +5994,12 @@
    "tags": [
     "date-night",
     "dining",
-    "new-american",
-    "winter-park"
+    "floridian",
+    "scratch kitchen",
+    "winter-park",
+    "winter park village"
    ],
-   "description": "Citrus-grove heritage worn warmly in a golden, textured room in Winter Park Village built for lingering. The New American kitchen sends out croquettes, Cuban spring rolls, and barbecue ribs, with honey biscuits and ahi tuna tartare in the mix, and guests say the food feels like an experience. Service can stretch when the room fills, so come unhurried and order in rounds.",
+   "description": "Grove House Floridian Fare is the Winter Park Village dining room that began as The Grove Bar + Kitchen, renamed and reworked around a scratch kitchen of Floridian cooking. The golden, textured room still suits lingering, and the menu leans on citrus, Gulf seafood and Southern touches. Come unhurried and order in rounds; service stretches when the room fills, and the kitchen rewards patience.",
    "zone": "winter-park",
    "primary": "eat",
    "district_id": "winter-park",
@@ -11941,37 +11910,6 @@
     "dinner"
    ],
    "instagram": "https://www.instagram.com/nuristavern"
-  },
-  {
-   "id": "qreate-coffee",
-   "name": "Qreate Coffee",
-   "category": "Coffee & cafes",
-   "district": "Orlando",
-   "address": "1212 Woodward St #1, Orlando, FL 32803",
-   "lat": 28.55408,
-   "lng": -81.36397,
-   "price": "$$",
-   "tags": [
-    "coffee",
-    "dining"
-   ],
-   "description": "Just off Mills on Woodward Street, part coffee lab and part creative studio, with a small-town feel guests do not expect. The menu leans inventive: a Crème Brûlée Latte, the Purple Pearl ube latte, a Tiger Latte and a lavender lemonade guests call super refreshing, plus Korean cream cheese garlic bread that earns repeat orders. Staff remember regulars by name and drink, and the quiet, clean room with a plug for everyone suits laptops and lingering alike.",
-   "zone": "other",
-   "added": "2026-of-scan",
-   "primary": "coffee",
-   "categoryDetail": "Coffee Shop",
-   "district_id": "mills-50",
-   "occasions": [
-    "friends",
-    "solo"
-   ],
-   "dayparts": [
-    "breakfast",
-    "brunch",
-    "lunch"
-   ],
-   "instagram": "https://www.instagram.com/qreatecoffee",
-   "photo": true
   },
   {
    "id": "sourdough-bread-house",
@@ -19425,41 +19363,6 @@
    "photo": true
   },
   {
-   "id": "an-vi-vietnamese-kitchen",
-   "name": "An Vi Vietnamese Kitchen & Sandwich",
-   "category": "Noodles & Southeast Asian",
-   "district": "Casselberry",
-   "address": "An Vi Vietnamese Kitchen & Sandwich, 1052 FL-436, Casselberry, FL 32707",
-   "lat": 28.644995,
-   "lng": -81.321097,
-   "price": "$",
-   "tags": [
-    "vietnamese",
-    "pho",
-    "banh mi",
-    "vermicelli bowl",
-    "summer rolls",
-    "papaya salad",
-    "cajun fried rice",
-    "catfish"
-   ],
-   "description": "House-made bone broth pho, fresh rolls, banh mi, vermicelli bowls, and Cajun fried rice with catfish at this bright Semoran Blvd kitchen.",
-   "zone": "day-trips",
-   "primary": "eat",
-   "categoryDetail": "Vietnamese",
-   "district_id": "casselberry",
-   "occasions": [
-    "friends",
-    "family",
-    "solo"
-   ],
-   "dayparts": [
-    "lunch",
-    "dinner"
-   ],
-   "added": "2026-10-21"
-  },
-  {
    "id": "bagel-king-casselberry",
    "name": "Bagel King Casselberry",
    "category": "Bakeries",
@@ -20836,6 +20739,402 @@
    "dayparts": [
     "morning",
     "afternoon"
+   ]
+  },
+  {
+   "id": "fresh-kitchen-winter-park",
+   "name": "Fresh Kitchen",
+   "category": "Restaurants",
+   "district": "Winter Park",
+   "zone": null,
+   "address": "818 S Orlando Ave, Winter Park, FL 32789",
+   "lat": 28.59053,
+   "lng": -81.36475,
+   "price": "$",
+   "tags": [
+    "bowls",
+    "healthy",
+    "salads",
+    "grilled chicken",
+    "roasted vegetables",
+    "sweet potato noodles",
+    "house sauces",
+    "quick lunch",
+    "counter service",
+    "winter park",
+    "2026-freshness-dec"
+   ],
+   "description": "Fresh Kitchen brings its build your own bowl line to South Orlando Avenue in Winter Park, in the former Chicken Guy space. Pick a base, add grilled proteins and roasted vegetables, and finish with one of the house made sauces; the sweet potato noodles and basil mushrooms have their own following. It is fast, bright and easy, the kind of healthy stop Winter Park kept asking for.",
+   "added": null,
+   "primary": "eat",
+   "categoryDetail": "Bowls",
+   "district_id": "winter-park",
+   "occasions": [
+    "family",
+    "friends",
+    "solo"
+   ],
+   "dayparts": [
+    "lunch",
+    "dinner"
+   ]
+  },
+  {
+   "id": "foxtail-coffee-citrus-center",
+   "name": "Foxtail Coffee",
+   "category": "Coffee & cafes",
+   "district": "Downtown",
+   "zone": null,
+   "address": "255 S Orange Ave, Orlando, FL 32801",
+   "lat": 28.53947,
+   "lng": -81.37851,
+   "price": "$",
+   "tags": [
+    "coffee",
+    "cold brew",
+    "espresso",
+    "cafe con leche",
+    "matcha",
+    "kellys ice cream",
+    "citrus center",
+    "downtown",
+    "orange avenue",
+    "2026-freshness-dec"
+   ],
+   "description": "Foxtail Coffee's newest room sits inside the Citrus Center tower on South Orange Avenue, in the former Dunkin space, with a Kelly's Homemade Ice Cream counter alongside. The Orlando born roaster pours its usual serious cold brew, espresso and cafe con leche, plus teas and a small food case. For downtown workers and riders crossing the core, it is the easiest good coffee stop on Orange Avenue.",
+   "added": null,
+   "primary": "coffee",
+   "categoryDetail": "Coffee Shop",
+   "district_id": "downtown",
+   "occasions": [
+    "friends",
+    "solo"
+   ],
+   "dayparts": [
+    "breakfast",
+    "brunch",
+    "lunch"
+   ]
+  },
+  {
+   "id": "esencias-gastro-bar",
+   "name": "Esencias Gastro Bar",
+   "category": "Latin & Caribbean",
+   "district": "Avalon Park",
+   "zone": null,
+   "address": "12001 Avalon Lake Dr Ste H, Orlando, FL 32828",
+   "lat": 28.51036,
+   "lng": -81.15541,
+   "price": "$$",
+   "tags": [
+    "puerto rican",
+    "peruvian",
+    "mofongo",
+    "ceviche",
+    "lomo saltado",
+    "empanadas",
+    "avalon park",
+    "family dinner",
+    "2026-freshness-dec"
+   ],
+   "description": "Esencias Gastro Bar brings Puerto Rican and Peruvian cooking together on Avalon Lake Drive in downtown Avalon Park. The kitchen runs mofongo and empanadas on one side and ceviche and lomo saltado on the other, so a table can split the difference. It gives Avalon Park a Latin dining room with real range, from family dinners to a night out close to home.",
+   "added": null,
+   "primary": "eat",
+   "categoryDetail": "Puerto Rican",
+   "district_id": "avalon-waterford",
+   "occasions": [
+    "family",
+    "friends",
+    "date"
+   ],
+   "dayparts": [
+    "lunch",
+    "dinner"
+   ]
+  },
+  {
+   "id": "mangosteen-grill-lounge",
+   "name": "Mangosteen Grill & Lounge",
+   "category": "Japanese & sushi",
+   "district": "Downtown",
+   "zone": null,
+   "address": "407 E Central Blvd, Orlando, FL 32801",
+   "lat": 28.54258,
+   "lng": -81.37179,
+   "price": "$$",
+   "tags": [
+    "sushi",
+    "sake",
+    "southeast asian",
+    "asian fusion",
+    "cocktails",
+    "lounge",
+    "lake eola",
+    "downtown",
+    "date night",
+    "2026-freshness-dec"
+   ],
+   "description": "Mangosteen Grill and Lounge takes over the former Osphere space on East Central Boulevard, looking out at Lake Eola. The St. Petersburg born concept pairs sushi and Southeast Asian plates with a full sake and cocktail list, in a room built to drift from dinner into a lounge night. Downtown has plenty of sushi; it did not have this view with it.",
+   "added": null,
+   "primary": "eat",
+   "categoryDetail": "Sushi Bar",
+   "district_id": "downtown",
+   "occasions": [
+    "date",
+    "friends"
+   ],
+   "dayparts": [
+    "dinner"
+   ]
+  },
+  {
+   "id": "infamous-boba",
+   "name": "Infamous Boba",
+   "category": "Coffee & cafes",
+   "district": "South OBT",
+   "zone": null,
+   "address": "12455 S Orange Blossom Trl, Orlando, FL 32837",
+   "lat": 28.38365,
+   "lng": -81.40275,
+   "price": "$",
+   "tags": [
+    "boba",
+    "bubble tea",
+    "ramen",
+    "diy ramen",
+    "build your own",
+    "milk tea",
+    "snacks",
+    "south obt",
+    "2026-freshness-dec"
+   ],
+   "description": "Infamous Boba on South Orange Blossom Trail pairs a build your own boba bar with what Orlando Weekly called the city's first DIY ramen bar. Choose from sixteen ramen flavors and a run of toppings, then finish with a milk tea built your way, toppings unlimited. It is cheap, hands on and fun, a snack stop that turns into a project.",
+   "added": null,
+   "primary": "eat",
+   "categoryDetail": "Bubble Tea",
+   "district_id": "south-orlando",
+   "occasions": [
+    "friends",
+    "family",
+    "solo"
+   ],
+   "dayparts": [
+    "lunch",
+    "dinner"
+   ]
+  },
+  {
+   "id": "fig-olive-mediterranean-kitchen",
+   "name": "Fig & Olive Mediterranean Kitchen",
+   "category": "Mediterranean",
+   "district": "Avalon Park",
+   "zone": null,
+   "address": "3801 Avalon Park E Blvd, Orlando, FL 32828",
+   "lat": 28.51005,
+   "lng": -81.15428,
+   "price": "$",
+   "tags": [
+    "mediterranean",
+    "shawarma",
+    "falafel",
+    "kofta",
+    "hummus",
+    "bowls",
+    "baklava",
+    "zaatar fries",
+    "avalon park",
+    "food hall",
+    "2026-freshness-dec"
+   ],
+   "description": "Inside the Marketplace at Avalon Park food hall, Fig and Olive builds Mediterranean bowls to order: chicken or beef shawarma, falafel, lamb kofta or salmon over rice and greens. Hummus, za'atar fries and baklava round out the tray. It is the food hall's flexible stop, as good for a quick solo lunch as for feeding a group that cannot agree.",
+   "added": null,
+   "primary": "eat",
+   "categoryDetail": "Mediterranean",
+   "district_id": "avalon-waterford",
+   "occasions": [
+    "family",
+    "friends",
+    "solo"
+   ],
+   "dayparts": [
+    "lunch",
+    "dinner"
+   ]
+  },
+  {
+   "id": "the-little-dutch-bakery",
+   "name": "The Little Dutch Bakery",
+   "category": "Bakeries",
+   "district": "Longwood",
+   "zone": null,
+   "address": "851 E State Road 434, Longwood, FL 32750",
+   "lat": 28.69834,
+   "lng": -81.33294,
+   "price": "$",
+   "tags": [
+    "dutch",
+    "bakery",
+    "stroopwafels",
+    "sourdough",
+    "scones",
+    "sweet rolls",
+    "cookies",
+    "european",
+    "longwood",
+    "2026-freshness-dec"
+   ],
+   "description": "The Little Dutch Bakery brings Sharon's Dutch Bakery goods to East State Road 434 in Longwood, in the former Nic and Luc's space. Sourdough loaves, scones, sweet rolls and cookies fill the case, and stroopwafels come off the iron fresh. It is a small, serious bake shop, the kind of stop that turns a Longwood errand into a detour worth making.",
+   "added": null,
+   "primary": "eat",
+   "categoryDetail": "Bakery",
+   "district_id": "longwood",
+   "occasions": [
+    "family",
+    "friends",
+    "solo"
+   ],
+   "dayparts": [
+    "breakfast",
+    "brunch",
+    "lunch"
+   ]
+  },
+  {
+   "id": "romes-flavours-mount-dora",
+   "name": "Rome's Flavours",
+   "category": "Italian",
+   "district": "Mount Dora",
+   "zone": null,
+   "address": "115 W Third Ave, Mount Dora, FL 32757",
+   "lat": 28.79886,
+   "lng": -81.64536,
+   "price": "$$",
+   "tags": [
+    "italian",
+    "roman",
+    "pasta",
+    "house-made pasta",
+    "pizza",
+    "wine",
+    "mount dora",
+    "2026-freshness-dec"
+   ],
+   "description": "Rome's Flavours, the Winter Park Italian kitchen from Morse Boulevard, now has a second dining room on West Third Avenue in downtown Mount Dora. House made pasta, pizzas and Roman staples carry over, in the same family run spirit as the original. It gives Mount Dora a proper Italian dinner option steps from Donnelly Street, and gives Winter Park regulars a familiar table on day trip turf.",
+   "added": null,
+   "primary": "eat",
+   "categoryDetail": "Italian",
+   "district_id": "day-trips",
+   "occasions": [
+    "date",
+    "family",
+    "friends"
+   ],
+   "dayparts": [
+    "lunch",
+    "dinner"
+   ]
+  },
+  {
+   "id": "delmonicos-lake-buena-vista",
+   "name": "Delmonico's Italian Steakhouse",
+   "category": "Fine dining & steak",
+   "district": "Lake Buena Vista",
+   "zone": null,
+   "address": "12148 S Apopka Vineland Rd, Orlando, FL 32836",
+   "lat": 28.38839,
+   "lng": -81.50726,
+   "price": "$$$",
+   "tags": [
+    "steakhouse",
+    "italian",
+    "steak",
+    "pasta",
+    "date night",
+    "lake buena vista",
+    "disney area",
+    "2026-freshness-dec"
+   ],
+   "description": "Delmonico's Italian Steakhouse brings its New York rooted chophouse menu to Apopka Vineland Road in Lake Buena Vista, its second Orlando area room. Steaks, veal and Italian American classics anchor a white tablecloth dinner that still eats like a neighborhood place. Near the Disney gates, it is a grown up dinner option that is not a theme park reservation.",
+   "added": null,
+   "primary": "eat",
+   "categoryDetail": "Steakhouse",
+   "district_id": "disney-area",
+   "occasions": [
+    "date",
+    "friends",
+    "family"
+   ],
+   "dayparts": [
+    "dinner"
+   ]
+  },
+  {
+   "id": "canonita-lake-nona-west",
+   "name": "Cañonita",
+   "category": "Mexican",
+   "district": "Lake Nona",
+   "zone": null,
+   "address": "5947 Lake Nona Blvd, Orlando, FL 32827",
+   "lat": 28.36529,
+   "lng": -81.30254,
+   "price": "$$",
+   "tags": [
+    "mexican",
+    "mexico city",
+    "tequila",
+    "margaritas",
+    "patio",
+    "full bar",
+    "lake nona west",
+    "lake nona",
+    "2026-freshness-dec"
+   ],
+   "description": "Cañonita steps up from its Boxi Park taqueria counter to a full service dining room at Lake Nona West, with a bar and lounge, a covered patio and a butterfly themed bar. The Mexico City inspired menu runs wider than the counter's street tacos, backed by a deep tequila selection. Lake Nona gets a proper Mexican dinner house, not just a food park stall.",
+   "added": null,
+   "primary": "eat",
+   "categoryDetail": "Mexican",
+   "district_id": "lake-nona",
+   "occasions": [
+    "date",
+    "family",
+    "friends"
+   ],
+   "dayparts": [
+    "lunch",
+    "dinner"
+   ]
+  },
+  {
+   "id": "after5",
+   "name": "After5",
+   "category": "Bars & lounges",
+   "district": "Thornton Park",
+   "zone": null,
+   "address": "12 N Summerlin Ave, Orlando, FL 32801",
+   "lat": 28.54293,
+   "lng": -81.36859,
+   "price": "$$$",
+   "tags": [
+    "champagne",
+    "cocktails",
+    "lounge",
+    "date night",
+    "thornton park",
+    "upscale",
+    "southeast asian",
+    "2026-freshness-dec"
+   ],
+   "description": "After5 is an upscale champagne and cocktail lounge tucked into the lower level of Thornton Park Central, from the owners of JINYA Ramen Bar next door. Southeast Asian flavors run through the drinks and small plates, and the room aims low lit and grown up. Thornton Park's night options skew casual; this is the dressier pour.",
+   "added": null,
+   "primary": "drink",
+   "categoryDetail": "Cocktail Bar",
+   "district_id": "thornton-park",
+   "occasions": [
+    "date",
+    "friends"
+   ],
+   "dayparts": [
+    "dinner"
    ]
   }
  ],
