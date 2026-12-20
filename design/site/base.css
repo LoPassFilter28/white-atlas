@@ -1,0 +1,104 @@
+html {
+  --wa-bg:#091b15; --wa-sheet:#11291f; --wa-tint:#193729; --wa-ink:#f9f4e4;
+  --wa-accent:#ffce79; --wa-note:#b5c6b9; --wa-rule:#ffffff21; --wa-cta:#ffcd78;
+  --wa-wrap:min(1312px,89%); --wa-ease:cubic-bezier(.18,.85,.28,1);
+  --wa-font:Manrope,system-ui,sans-serif; --wa-display:Urbanist,Manrope,system-ui,sans-serif;
+  color-scheme:dark;
+}
+html[data-theme=light] {
+  --wa-bg:#fbf7ec; --wa-sheet:#fffdf7; --wa-tint:#f3ebd7; --wa-ink:#123626;
+  --wa-accent:#895511; --wa-note:#506557; --wa-rule:#22362726; color-scheme:light;
+}
+body[data-wa] {background-color:var(--wa-bg); color:var(--wa-ink)}
+.wa-wrap {width:var(--wa-wrap);margin-inline:auto}
+.wa-icon {display:inline-block;flex:none;vertical-align:middle}
+.wa-skip {position:fixed;left:10px;top:-200px;z-index:3000}
+.wa-skip:focus {top:10px;background:var(--wa-sheet);color:var(--wa-ink);padding:1em}
+#wa-content {height:0;outline:none}
+.wa-candy {object-fit:contain;display:block;filter:drop-shadow(1px 5px 7px #0004);user-select:none}
+#wa-nav,#wa-dialog,.wa-place,.wa-save,#wa-toast {font:700 14px/1.45 var(--wa-font);color:var(--wa-ink);letter-spacing:0;text-align:left}
+:is(#wa-nav,#wa-dialog,.wa-place,.wa-save,#wa-toast),:is(#wa-nav,#wa-dialog,.wa-place) * {box-sizing:border-box}
+:where(#wa-nav,#wa-dialog,.wa-place) :is(a,button),button.wa-save,a.wa-logo {
+  border:0;background:none;cursor:pointer;font:inherit;color:inherit;margin:0;padding:0;text-decoration:none;
+  min-width:0;min-height:0;letter-spacing:inherit;box-shadow:none;text-transform:none;
+}
+#wa-nav {background:var(--wa-bg);position:relative;z-index:110;width:100%;margin:0;border-bottom:1px solid var(--wa-rule)}
+#wa-nav .wa-wrap,#wa-links,.wa-tools,#wa-saved,a.wa-logo,#wa-nav button,#wa-nav .wa-search {display:flex;align-items:center}
+#wa-nav .wa-wrap {justify-content:space-between;height:84px;gap:24px}
+#wa-nav .wa-logo,a.wa-logo {font:800 34px/1 var(--wa-display);letter-spacing:-.058em;color:var(--wa-ink);flex:none}
+.wa-logo img {width:45px;height:45px;margin-right:9px}
+.wa-logo span {color:var(--wa-accent)}
+#wa-links {gap:clamp(22px,3.25vw,55px);margin:0;padding:0;border:0}
+#wa-links a {position:relative;padding:15px 0;color:var(--wa-note);font-weight:700}
+#wa-links a:is([aria-current],:hover),#wa-nav .wa-tools button:hover,#wa-nav .wa-search:hover {color:var(--wa-accent)}
+#wa-links a:after {content:"";position:absolute;inset:auto 0 6px;height:2px;border-radius:4px;background:currentColor;transform:scaleX(0);transition:transform .32s var(--wa-ease)}
+#wa-links a:is([aria-current],:hover):after {transform:scaleX(1)}
+.wa-tools {gap:20px}
+#wa-nav button,#wa-nav .wa-search {min-height:44px;justify-content:center}
+#wa-saved {gap:7px;position:relative}
+#wa-saved small {border-radius:50px;padding:1px 6px;background:var(--wa-cta);color:#0b2115}
+#wa-nav #wa-menu {display:none}
+/* Daybreak, from Divino's spring control */
+#wa-nav #daybreak {width:62px;height:30px;min-height:30px;overflow:hidden;position:relative;background:linear-gradient(#3c9cde,#b7ecff);border-radius:22px;box-shadow:0 1px #fffc,inset 0 2px 4px #0f476b66;outline-offset:6px}
+#daybreak i,#daybreak b {position:absolute;transition:.65s cubic-bezier(.26,.85,.24,1.2)}
+#daybreak i {width:24px;height:24px;top:3px;left:3px;background:radial-gradient(at 35% 22%,#fff7c5,#ffce44 49%,#fb9128);border-radius:50%;box-shadow:inset 0 1px 1.5px #fffa,0 2px 3px #40337266,0 0 0 3px #fff2,0 0 0 8px #fff2;z-index:1}
+#daybreak b {width:22px;height:22px;bottom:-7px;right:-1px;background:white;border-radius:50%;box-shadow:-11px 4px white,-20px 5px white,-3px -5px #ffffff55,-17px -1px #ffffff55}
+[data-theme=dark] #wa-nav #daybreak {background:radial-gradient(1px 1px,#fff,transparent) 0 0/8px 9px,linear-gradient(130deg,#1d1948,#55519c);box-shadow:0 0 0 1px #ffffff3d,inset 0 2px 4px #0004}
+[data-theme=dark] #daybreak i {left:35px;background:radial-gradient(circle at 28% 36%,#a8a5c5 9%,transparent 11%),radial-gradient(circle at 70% 61%,#cac6e2 14%,transparent 16%),linear-gradient(#fafaff,#bfbcd9)}
+[data-theme=dark] #daybreak b {translate:0 30px}
+body[data-wa] .wa-save {display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;min-width:40px;font:700 13px var(--wa-font);color:var(--wa-ink);background:var(--wa-sheet);border-radius:30px;cursor:pointer;border:1px solid var(--wa-rule)}
+body[data-wa] .wa-save:is(:hover,[aria-pressed=true]) {color:var(--wa-accent)}
+.wa-save[aria-pressed=true] svg,#wa-saved:has(small:not([hidden])) svg {fill:currentColor}
+html:has(#wa-dialog[open]) {overflow:hidden}
+#wa-dialog {margin:auto;padding:0;background:var(--wa-sheet);border:1px solid var(--wa-rule);border-radius:24px;box-shadow:0 24px 100px #0007;width:min(510px,94vw);max-height:85dvh;overscroll-behavior:contain}
+#wa-dialog::backdrop {background:#020e0bd6}
+#wa-dialog[open] {display:flex;flex-direction:column}
+#wa-dialog .wa-dialog-head {display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--wa-rule);gap:10px}
+#wa-dialog h2 {font:750 24px/1.1 var(--wa-display);margin:0;letter-spacing:-.03em;color:var(--wa-ink)}
+#wa-dialog button[data-wa-close] {width:40px;height:40px;background:var(--wa-tint);border-radius:50%;flex:none;text-align:center}
+#wa-dialog .wa-dialog-body {overflow:auto;padding:12px 22px 22px}
+#wa-dialog p {font:550 15px/1.6 var(--wa-font);color:var(--wa-note);margin:10px 0 16px}
+#wa-dialog .wa-drawer-link {display:inline-flex;align-items:center;gap:10px;background:var(--wa-cta);color:#102317;padding:12px 18px;border-radius:32px}
+.wa-row {display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--wa-rule)}
+#wa-dialog .wa-result,.wa-result {display:flex;align-items:center;gap:12px;padding:12px 0;min-width:0;flex:1;font:700 15px/1.35 var(--wa-font);color:var(--wa-ink);text-decoration:none}
+.wa-result img {width:52px;height:52px;object-fit:cover;border-radius:12px}
+.wa-result small {display:block;color:var(--wa-note);font-size:12px;font-weight:600;margin-top:3px}
+#wa-dialog .wa-result:hover {color:var(--wa-accent)}
+#wa-dialog.wa-lightbox {width:fit-content;max-width:min(94vw,1350px);max-height:95dvh}
+#wa-dialog.wa-lightbox .wa-dialog-body {padding:0}
+#wa-dialog.wa-lightbox img {width:100%;object-fit:contain;max-height:70dvh;display:block}
+#wa-dialog.wa-lightbox figcaption {display:block;padding:0 20px}
+#wa-dialog.wa-lightbox p {font-size:13px;position:static;max-width:none;padding:0;background:none}
+#wa-dialog.wa-lightbox .hero-credit {color:inherit}
+#wa-dialog.wa-lightbox a {color:var(--wa-accent);text-decoration:underline}
+#wa-toast:not(:empty) {position:fixed;z-index:2000;bottom:28px;left:50%;transform:translateX(-50%);background:var(--wa-sheet);border-radius:32px;border:1px solid var(--wa-rule);padding:12px 20px;box-shadow:0 10px 35px #0003}
+body[data-wa] #fyiChatBtn {background:var(--wa-cta);color:#10271c;border:1px solid #ffe3ac;box-shadow:0 5px 24px #0004;padding:10px 17px}
+body[data-wa] .fyi-chat-send {background:var(--wa-cta);color:#11281c}
+body[data-wa] :focus-visible {outline:3px solid var(--wa-accent);outline-offset:4px}
+@media(max-width:960px){
+ #wa-nav .wa-wrap {height:72px;gap:8px}
+ #wa-nav #wa-menu {display:flex;width:36px}
+ #wa-menu svg {width:25px;height:25px}
+ #wa-links {display:none}
+ #wa-links.open {display:grid;position:absolute;inset:100% 0 auto;padding:18px 6% 26px;gap:0;box-shadow:0 25px 32px #0004;background:var(--wa-bg)}
+ #wa-links.open a {width:max-content;font-size:17px}
+ #wa-nav #wa-saved,#wa-nav .wa-search {width:34px}
+ #wa-saved span {display:none}
+ #wa-saved small {position:absolute;top:0;right:-6px}
+ .wa-tools {gap:12px}
+}
+@media(max-width:620px){
+ html {--wa-wrap:91%}
+ #wa-nav .wa-wrap {height:66px}
+ #wa-nav .wa-logo {font-size:27px}
+ .wa-logo img {width:35px;height:35px;margin-right:5px}
+ .wa-tools {gap:6px}
+ #wa-nav #daybreak {transform:scale(.9)}
+ body[data-wa] #fyiChatBtn {min-width:46px;min-height:46px;font-size:0;gap:0;padding:12px;justify-content:center;bottom:max(12px,env(safe-area-inset-bottom))}
+ body[data-wa] #fyiChatBtn svg {width:20px;height:20px}
+ #wa-dialog .wa-dialog-body {padding:10px 16px 20px}
+}
+@media(max-width:370px){#wa-nav .wa-search {display:none}}
+@media print {#wa-nav,#wa-dialog,#wa-toast,.wa-save,#fyiChatBtn {display:none!important}}
+html[data-tier=lean] :is(.wa-wrap,.wa-hero,#wa-nav,.wa-block) * {transition:none!important;animation:none!important}
+@media(prefers-reduced-motion:reduce){html:root *,html:root *::after,html:root *::before {animation:none!important;transition:none!important;scroll-behavior:auto!important}}

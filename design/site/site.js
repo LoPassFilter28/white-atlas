@@ -1,0 +1,276 @@
+const one = s => document.querySelector(s)
+const root = document.documentElement
+const daybreak = one('#daybreak')
+const dialog = one('#wa-dialog')
+const body = one('.wa-dialog-body')
+const menu = one('#wa-menu')
+const button = one('#wa-saved')
+const key = '407.saved.v1'
+let cache, toastTimer
+let saved = new Set()
+function syncSaved(){
+  try { saved = new Set(JSON.parse(localStorage.getItem(key)||'[]')) }catch{}
+  refresh()
+}
+function toast(message){
+  one('#wa-toast').textContent = message
+  clearTimeout(toastTimer)
+  toastTimer=setTimeout(()=>one('#wa-toast').textContent='',2200)
+}
+function refresh(parent=document){
+  const count=button.querySelector('small')
+  count.hidden=!saved.size
+  count.textContent=saved.size
+  parent.querySelectorAll('[data-wa-save]').forEach(el=>{
+    const active=saved.has(el.dataset.waSave)
+    el.setAttribute('aria-pressed',String(active))
+    el.setAttribute('aria-label',active?'Remove from saved places':'Save place')
+    const label=el.querySelector('span')
+    if(label&&label.textContent!==(active?'Saved':'Save'))label.textContent=active?'Saved':'Save'
+  })
+}
+function show(title,photo=false){
+  body.replaceChildren()
+  dialog.classList.toggle('wa-lightbox',photo)
+  one('#wa-title').textContent=title
+  if(!dialog.open)dialog.showModal()
+}
+function node(tag,text,parent,cls){
+  const el=document.createElement(tag)
+  if(text)el.textContent=text
+  if(cls)el.className=cls
+  parent.append(el)
+  return el
+}
+function link(parent,label,href){
+  const a=node('a',label,parent,'wa-drawer-link')
+  a.href=href
+  return a
+}
+function getIndex(){
+  return cache??=fetch('/guide/find.json').then(r=>{
+    if(!r.ok)throw Error('Unavailable')
+    return r.json()
+  }).catch(err=>{cache=null;throw err})
+}
+function item(parent,p,tag='a'){
+  const [id,name,district,category]=p
+  const el=node(tag,null,parent,'wa-result')
+  if(tag==='a')el.href='/venue/'+id+'.html'
+  const img=node('img',null,el)
+  const symbol=category.toLowerCase()
+  const glyph=/coffee|baker|dessert/.test(symbol)?'coffee':/bar|night/.test(symbol)?'moon':/hotel/.test(symbol)?'bed':/attraction|park|museum|sport/.test(symbol)?'tickets':'utensils'
+  img.loading='lazy'
+  img.alt=''
+  img.src=p[9]&&root.dataset.tier!=='lean'&&tag==='a'?'/assets/venue-'+id+'.webp':'/guide/art/'+glyph+'.svg'
+  const text=node('span',name,el)
+  node('small',district+' · '+category,text)
+  return el
+}
+async function openList(){
+  show('Saved places')
+  if(!saved.size){
+    node('p','Tap the bookmark on a place to save it here on this device.',body)
+    link(body,'Browse places','/archive.html')
+    return
+  }
+  node('p','Loading places…',body)
+  try{
+    const places=await getIndex()
+    if(!dialog.open||dialog.classList.contains('wa-lightbox'))return
+    body.replaceChildren()
+    for(const id of saved){
+      const p=places.find(p=>p[0]===id)
+      const row=node('div',null,body,'wa-row')
+      if(p)item(row,p)
+      else node('span','No longer listed',row)
+      const b=node('button',null,row,'wa-save')
+      b.type='button'
+      b.dataset.waSave=id
+      b.append(button.querySelector('svg').cloneNode(true))
+    }
+    refresh(body)
+  }catch{body.textContent='Could not load places. Please try again.'}
+}
+function savePlace(el){
+  const id=el.dataset.waSave
+  if(saved.has(id))saved.delete(id)
+  else saved.add(id)
+  let message=saved.has(id)?'Place saved':'Removed from saved places'
+  try{localStorage.setItem(key,JSON.stringify([...saved]))}catch{message='Storage unavailable. Changes last until you leave this page.'}
+  refresh()
+  if(dialog.contains(el))openList()
+  else toast(message)
+}
+function setMenu(state){
+  menu.setAttribute('aria-expanded',String(state))
+  one('#wa-links').classList.toggle('open',state)
+}
+function paintSwitch(){
+  daybreak.setAttribute('aria-checked',String(root.dataset.theme==='dark'))
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content',root.dataset.theme==='dark'?'#091b15':'#fbf7ec')
+}
+paintSwitch()
+daybreak.addEventListener('click',()=>{
+  const legacy=one('.topbar [data-theme-toggle]')
+  if(legacy) legacy.click()
+  else {
+    root.dataset.theme=root.dataset.theme==='dark'?'light':'dark'
+    try{localStorage.setItem('white-atlas-theme',root.dataset.theme)}catch{}
+  }
+  paintSwitch()
+  window.dispatchEvent(new Event('wa-theme'))
+})
+one('.export-layer [data-theme-toggle]')?.addEventListener('click',paintSwitch)
+menu.addEventListener('click',()=>setMenu(menu.getAttribute('aria-expanded')!=='true'))
+button.addEventListener('click',openList)
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){setMenu(false);menu.focus()}
+})
+document.addEventListener('click',async e=>{
+  if(!menu.contains(e.target))setMenu(false)
+  const el=e.target.closest('[data-wa-save]')
+  if(el)savePlace(el)
+  if(e.target.closest('[data-wa-close]')||e.target===dialog)dialog.close()
+  const photo=e.target.closest('[data-wa-expand]')
+  if(photo){
+    show('Photo details',true)
+    body.append(photo.querySelector('img').cloneNode(true),photo.parentNode.querySelector('figcaption').cloneNode(true))
+  }
+  if(e.target.closest('[data-wa-share]')){
+    try{
+      if(navigator.share)await navigator.share({title:document.title,url:location.href})
+      else {await navigator.clipboard.writeText(location.href);toast('Link copied')}
+    }catch(err){if(err.name!=='AbortError')prompt('Copy this link',location.href)}
+  }
+})
+syncSaved()
+window.addEventListener('storage',syncSaved)
+window.addEventListener('pageshow',syncSaved)
+const list=one('#venueList')
+if(list)new MutationObserver(records=>{
+ for(const record of records)for(const node of record.addedNodes)if(node.nodeType===1)refresh(node)
+}).observe(list,{childList:true,subtree:true})
+
+function setupSearch(){
+ const form=one('#heroForm'), input=one('#heroSearch'), results=one('#wa-results')
+ const normalize=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
+ const full=input.placeholder
+ const resize=()=>input.placeholder=innerWidth<620?full.split(',')[0]+'…':full
+ resize()
+ window.addEventListener('resize',resize)
+ let focus=-1, hits=[], run=0
+ function close(){
+   run++
+   results.hidden=true
+   input.setAttribute('aria-expanded','false')
+   input.removeAttribute('aria-activedescendant')
+   focus=-1
+ }
+ function go(){
+   if(focus>=0&&hits[focus])location.assign('/venue/'+hits[focus][0]+'.html')
+   else location.assign('/archive.html?q='+encodeURIComponent(input.value.trim()))
+ }
+ async function search(){
+   close()
+   const query=normalize(input.value.trim())
+   if(query.length<2)return
+   const token=run
+   let places
+   try{places=await getIndex()}catch{return}
+   if(token!==run||document.activeElement!==input)return
+   const words=query.split(/\s+/)
+   hits=places.filter(p=>{
+     const hay=normalize([p[1],p[2],p[3],p[4],p[8]].join(' '))
+     return words.every(w=>hay.includes(w))
+   })
+   const rank=p=>normalize(p[1]).startsWith(query)?0:normalize(p[1]).includes(query)?1:2
+   hits=hits.sort((a,b)=>rank(a)-rank(b)).slice(0,5)
+   results.replaceChildren()
+   const option=(el,i)=>{
+     el.setAttribute('role','option')
+     el.id='wa-opt-'+i
+     el.addEventListener('click',()=>{focus=i;go()})
+   }
+   hits.forEach((p,i)=>option(item(results,p,'div'),i))
+   option(node('div','Search all places for “'+input.value.trim()+'” →',results,'wa-result'),hits.length)
+   results.hidden=false
+   input.setAttribute('aria-expanded','true')
+ }
+ input.addEventListener('input',search)
+ input.addEventListener('focus',search)
+ input.addEventListener('keydown',e=>{
+   if(e.key==='Escape')close()
+   if(!results.hidden&&['ArrowDown','ArrowUp'].includes(e.key)){
+     e.preventDefault()
+     const n=hits.length+1
+     focus=focus<0?(e.key==='ArrowDown'?0:n-1):(focus+(e.key==='ArrowDown'?1:-1)+n)%n
+     Array.from(results.children).forEach((el,i)=>el.setAttribute('aria-selected',String(i===focus)))
+     results.children[focus].scrollIntoView({block:'nearest'})
+     input.setAttribute('aria-activedescendant','wa-opt-'+focus)
+   }
+ })
+ form.addEventListener('submit',e=>{
+   e.preventDefault()
+   window.posthog?.capture?.('search',{query:input.value.trim(),results:hits.length})
+   go()
+ })
+ document.addEventListener('click',e=>{if(!form.contains(e.target))close()})
+ document.addEventListener('focusin',e=>{if(!form.contains(e.target))close()})
+ if(location.hash==='#heroSearch')input.focus()
+ one('#wa-random').addEventListener('click',async()=>{
+   try{
+     const places=await getIndex()
+     location.assign('/venue/'+places[Math.floor(Math.random()*places.length)][0]+'.html')
+   }catch{location.assign('/local-picks.html')}
+ })
+ one('#navNearLink').addEventListener('click',e=>{
+   e.preventDefault()
+   show('Near me')
+   node('p','Sort the guide by distance. Your location stays in your browser.',body)
+   const find=node('button','Find nearby places',body,'wa-drawer-link')
+   const status=node('p','',body)
+   status.setAttribute('role','status')
+   const fallback=link(body,'Open the nearest places page →','/nearest.html')
+   find.onclick=()=>{
+     find.disabled=true
+     status.textContent='Finding your location…'
+     function fail(){
+       status.textContent='Location unavailable. Enable location access or browse by neighborhood.'
+       fallback.href='/#districts'
+       fallback.textContent='Browse neighborhoods →'
+       fallback.onclick=()=>dialog.close()
+       find.disabled=false
+     }
+     if(!navigator.geolocation)return fail()
+     navigator.geolocation.getCurrentPosition(async({coords})=>{
+       if(!find.isConnected)return
+       try{
+         const places=await getIndex()
+         const miles=p=>{
+           const r=Math.PI/180
+           const a=Math.sin((p[6]-coords.latitude)*r/2)**2+Math.cos(coords.latitude*r)*Math.cos(p[6]*r)*Math.sin((p[7]-coords.longitude)*r/2)**2
+           return 7917.6*Math.asin(Math.sqrt(a))
+         }
+         if(!find.isConnected)return
+         const sorted=places.filter(p=>Number.isFinite(p[6])&&Number.isFinite(p[7])).sort((a,b)=>miles(a)-miles(b))
+         status.textContent='Closest places first'
+         find.remove()
+         for(const p of sorted.slice(0,30)){
+           const row=node('div',null,body,'wa-row')
+           item(row,p)
+           node('small',miles(p).toFixed(1)+' mi',row)
+         }
+         body.append(fallback)
+       }catch{fail()}
+     },fail,{timeout:10000,maximumAge:120000})
+   }
+ })
+ const clock=one('.wa-local time')
+ const format=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'2-digit'})
+ function tick(){clock.textContent=format.format(new Date())+' ET'}
+ tick()
+ setInterval(tick,30000)
+ window.posthog?.capture?.('$pageview',{app_view:'home'})
+}
+if(one('#wa-home'))setupSearch()
