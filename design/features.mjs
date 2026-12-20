@@ -6,7 +6,7 @@ const alternate = {
 }
 export function fold(html,id){
  if(!alternate[id]&&id!=='edc')return html
- const wrap=body=>`<div class="photo-fold" role="group" aria-label="Photo gallery">${body}</div>`
+ const wrap=body=>`<div class="photo-fold" role="group" aria-label="Photo gallery">${body.replace('<figure>', '<figure class="expanded">')}</div>`
  if(id==='edc'){
   return html.replace(/<div class="band">[\s\S]*?<\/figure>\s*<\/div>/,band=>wrap(
     [...band.matchAll(/<figure[^>]*>[\s\S]*?(<img[\s\S]*?\/>)[\s\S]*?(<figcaption>[\s\S]*?<\/figcaption>)/g)].map(([,img,caption],i)=>

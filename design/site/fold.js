@@ -1,5 +1,6 @@
 // Expand on hover/focus, glide the focal point and open the full-size original.
-export function setup(show,body){
+import {show,body} from './site.js'
+function setup(){
  for(const group of document.querySelectorAll('.photo-fold')){
   const frames=Array.from(group.querySelectorAll('figure'))
   const keys=frames.map(f=>f.querySelector('button'))
@@ -30,3 +31,4 @@ export function setup(show,body){
   select(0)
  }
 }
+setup()

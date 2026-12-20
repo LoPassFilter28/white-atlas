@@ -83,10 +83,13 @@ for(const file of pages){
  const page=kind==='home'?0:kind==='archive'||kind==='venue'?1:['district','essay'].includes(kind)?2:id==='events'?3:-1
  const styles=['navigation','polish']
  if(['home'].includes(kind)||['events','christmas'].includes(id))styles.push('winter')
- if(html.includes('class="photo-fold"')||['archive','christmas'].includes(id))styles.push('control')
+ const folded=html.includes('class="photo-fold"')
+ const picker=['archive','christmas'].includes(id)
+ if(folded||picker)styles.push('control')
  if(id==='edm')styles.push('fx/night','edm')
  const links=[css[0],css[kind==='home'?1:2],...styles.map(s=>'/guide/'+s+'.css')].map(url=>`<link rel="stylesheet" href="${url}">`).join('')
- const extra=id==='edm'?'<script type="module" src="/guide/edm.js"></script>':kind==='home'?'<script type="module" src="/guide/gallery.js"></script>':''
+ const extra=[folded&&'fold',picker&&'select',id==='edm'&&'edm',kind==='home'&&'gallery']
+   .filter(Boolean).map(module=>`<script type="module" src="/guide/${module}.js"></script>`).join('')
  html=html.replace(/<link rel="icon" href="\/favicon.svg"/g,'<link rel="icon" href="/guide/mark.svg"')
    .replace(/<\/head>/i,()=>init+links+'<script type="module" src="/guide/site.js"></script>'+extra+'</head>')
    .replace(/<body([^>]*)>/i,(_,attrs)=>`<body${attrs} data-wa="${kind}" data-page="${id}"><a class="wa-skip" href="#wa-content">Skip to content</a>${nav(page)}<div id="wa-content" tabindex="-1"></div>`)

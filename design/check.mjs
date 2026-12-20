@@ -25,7 +25,7 @@ for(const f of files) {
    assert(read('dist/sitemap.xml').includes('407.fyi/christmas.html'))
  }
  if(['edc.html','venue/ava.html','venue/rusteak-thornton-park.html'].includes(f)){
-   assert(html.includes('class="photo-fold"'),f)
+   assert(html.includes('class="photo-fold"')&&html.includes('/guide/fold.js')&&html.includes('<figure class="expanded">'),f)
    for(const [,src] of read(f).matchAll(/<img [^>]*src="([^"]+)"/g))assert(html.includes(src),src)
  }
  for(const match of html.matchAll(/<script type="application\/ld\+json">([\s\S]+?)<\/script>/g)){

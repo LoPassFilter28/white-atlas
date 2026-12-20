@@ -294,5 +294,4 @@ dock.onpointermove=e=>magnify(e.clientX)
 dock.onpointerleave=()=>magnify(-500)
 dock.onfocusin=e=>{const b=e.target.getBoundingClientRect(); magnify(b.left+b.width/2)}
 dock.onfocusout=()=>magnify(-500)
-if(one('.photo-fold'))import('./fold.js').then(m=>m.setup(show,body))
-if(one('select')&&['archive','christmas'].includes(document.body.dataset.page))import('./select.js')
+export {show,body}
