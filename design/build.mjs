@@ -1,5 +1,7 @@
 import {readFileSync,writeFileSync,mkdirSync,cpSync,readdirSync,existsSync} from 'node:fs'
 import {createHash} from 'node:crypto'
+import {christmas, invitation} from './season.mjs'
+import {fold,nightlife} from './features.mjs'
 import {home} from './home.mjs'
 import {venue} from './venue.mjs'
 import {init, nav, drawer, candy, save} from './ui.mjs'
@@ -64,18 +66,27 @@ function listings(html){
  })
 }
 const css = ['base','home','inside'].map(name=>'/guide/'+name+'.css')
+pages.push('christmas.html')
+write('sitemap.xml',read('sitemap.xml').replace('</urlset>','<url><loc>https://407.fyi/christmas.html</loc></url>\n</urlset>'))
 for(const file of pages){
- let html=read(file)
+ let html=file==='christmas.html'?christmas():read(file)
  const id=file.split('/').at(-1).slice(0,-5)
  const kind=file.startsWith('venue/')?'venue':file.startsWith('history/')?'story':id==='index'?'home':id==='archive'?'archive':id.endsWith('-finder')?'district':html.includes('class="glide')?'essay':'guide'
- if(kind==='home') html=landing(html)
+ if(kind==='home') html=landing(html).replace('<a id="events-feature"',invitation+'<a id="events-feature"')
+ if(id==='events')html=html.replace('<section class="sec cal-sec"', '<div class="wa-wrap calendar-gift">'+invitation+'</div><section class="sec cal-sec"')
+ if(id==='edm') html=nightlife(html,files,byId)
  if(kind==='archive') html=html.replace('var d=params.get("district")', 'if(params.has("q")||params.has("venue")||params.has("cat")||params.has("all"))mem=null;var d=params.get("district")')
  if(kind==='venue') html=venue(html,id,byId.get(id))
  if(kind==='district') html=listings(html)
+ if(kind==='venue'||id==='edc') html=fold(html,id)
  if(kind==='archive') html=html.replace(/<button class="category-pill"[^>]+data-category-chip="(\w+)"[^>]*>/g,(all,k)=>all+candy(({eat:'utensils',drink:'moon',do:'tickets',shop:'shopping-bag',stay:'bed',coffee:'coffee'})[k],26)).replace('<span class="venue-quick-actions">',()=>'<span class="venue-quick-actions">'+save('${esc(p.id)}',true))
  const page=kind==='home'?0:kind==='archive'||kind==='venue'?1:['district','essay'].includes(kind)?2:id==='events'?3:-1
- const links=[css[0],css[kind==='home'?1:2]].map(url=>`<link rel="stylesheet" href="${url}">`).join('')
- const extra=kind==='home'?'<script type="module" src="/guide/gallery.js"></script>':''
+ const styles=['navigation','polish']
+ if(['home'].includes(kind)||['events','christmas'].includes(id))styles.push('winter')
+ if(html.includes('class="photo-fold"')||['archive','christmas'].includes(id))styles.push('control')
+ if(id==='edm')styles.push('fx/night','edm')
+ const links=[css[0],css[kind==='home'?1:2],...styles.map(s=>'/guide/'+s+'.css')].map(url=>`<link rel="stylesheet" href="${url}">`).join('')
+ const extra=id==='edm'?'<script type="module" src="/guide/edm.js"></script>':kind==='home'?'<script type="module" src="/guide/gallery.js"></script>':''
  html=html.replace(/<link rel="icon" href="\/favicon.svg"/g,'<link rel="icon" href="/guide/mark.svg"')
    .replace(/<\/head>/i,()=>init+links+'<script type="module" src="/guide/site.js"></script>'+extra+'</head>')
    .replace(/<body([^>]*)>/i,(_,attrs)=>`<body${attrs} data-wa="${kind}" data-page="${id}"><a class="wa-skip" href="#wa-content">Skip to content</a>${nav(page)}<div id="wa-content" tabindex="-1"></div>`)

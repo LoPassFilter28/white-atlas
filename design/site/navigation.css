@@ -1,0 +1,54 @@
+/* Adaptations of Dock, Branched Menu and Staggered Menu for native links. */
+#wa-nav .wa-wrap {height:80px}
+#wa-nav #wa-menu {display:flex;width:40px;border-radius:12px}
+#wa-nav #wa-menu:hover {background:var(--wa-sheet)}
+#wa-links {padding:4px;gap:2px;background:color-mix(in srgb,var(--wa-tint) 44%,transparent);border-radius:16px;box-shadow:inset 0 0 0 1px var(--wa-rule)}
+#wa-links a {display:flex;align-items:center;gap:9px;line-height:1;min-height:43px;padding:0 clamp(12px,1.25vw,24px);font-size:14px;letter-spacing:-.012em;border-radius:12px;color:var(--wa-ink);transition:background .25s}
+#wa-links a:after {display:none}
+#wa-links a[aria-current] {background:var(--wa-sheet);color:var(--wa-accent);box-shadow:0 1px 6px #0001,inset 0 0 0 1px var(--wa-rule)}
+#wa-links a svg {width:18px;height:18px;transform:scale(var(--zoom,1));transition:transform .24s cubic-bezier(.2,.85,.2,1.3)}
+#wa-links a:active svg {translate:0 2px}
+#wa-links a:hover {background:var(--wa-tint)}
+#wa-nav .wa-tools {gap:13px}
+html:has(#guide-menu[open]) {overflow:hidden}
+#guide-menu {position:fixed;inset:0 0 0 auto;margin:0;background:var(--wa-bg);color:var(--wa-ink);border:none;width:min(470px,100%);max-width:100%;height:100dvh;max-height:100dvh;overflow-x:hidden;overscroll-behavior:contain;padding:0;box-sizing:border-box;z-index:3000;box-shadow:-18px 0 50px #0003;font:600 16px/1.4 var(--wa-font)}
+#guide-menu::backdrop {background:#010e0ba6}
+.gm-top {display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:2;background:var(--wa-bg);padding:23px 8%;border-bottom:1px solid var(--wa-rule)}
+#guide-menu .wa-logo {font-size:28px}
+.gm-top button {display:grid;place-items:center;width:44px;height:44px;background:var(--wa-sheet);border:1px solid var(--wa-rule);border-radius:50%;color:inherit;cursor:pointer}
+#guide-menu nav {display:block;position:static;overflow:visible;margin:0;padding:18px 8% 56px;background:none;border:0}
+#guide-menu nav a,#guide-menu summary {text-decoration:none;cursor:pointer;color:inherit;position:relative;display:flex;align-items:center;justify-content:space-between;min-height:44px;padding:0;line-height:1.2}
+#guide-menu nav>a,#guide-menu summary {font:700 clamp(22px,6vw,29px)/1.1 var(--wa-display);letter-spacing:-.03em;padding:14px 0}
+#guide-menu nav>* {border-bottom:1px solid var(--wa-rule)}
+#guide-menu nav a:is(:hover,:focus-visible),#guide-menu nav a[href="/christmas.html"],#guide-menu summary:hover {color:var(--wa-accent)}
+#guide-menu summary::-webkit-details-marker {display:none}
+#guide-menu details {padding:0;margin:0;border-radius:0;background:none}
+#guide-menu details[open] summary svg {transform:rotate(180deg)}
+#guide-menu details div {margin:-2px 0 14px 8px;color:var(--wa-note)}
+#guide-menu details a {font-size:16px;padding-left:36px;justify-content:start}
+#guide-menu details a:before,#guide-menu details a:after {content:"";position:absolute;left:0;top:-50%;width:24px;height:100%;border:solid var(--wa-rule);border-width:0 0 1.5px 1.5px;border-bottom-left-radius:11px}
+#guide-menu details a:first-child:before,#guide-menu details a:first-child:after {top:0;height:50%}
+#guide-menu details a:after {border-color:var(--wa-accent);clip-path:inset(0 100% 100% 0);transition:clip-path .31s}
+#guide-menu details a:is(:hover,:focus-visible):after {clip-path:inset(0)}
+html:not([data-tier=lean]) #guide-menu[open] {animation:gm-enter .36s var(--wa-ease) both}
+html:not([data-tier=lean]) #guide-menu[open] nav>* {animation:gm-link .42s var(--wa-ease) calc(60ms + var(--i)*38ms) both}
+html:not([data-tier=lean]) #guide-menu details[open] div {animation:gm-link .32s var(--wa-ease)}
+@keyframes gm-enter {from{transform:translateX(100%)}}
+@keyframes gm-link {from{opacity:0;transform:translateY(16px)}}
+@media(max-width:1150px){
+ #wa-nav .wa-wrap {width:93%;gap:10px}
+ #wa-nav #wa-saved span {display:none}
+ #wa-links a {padding-inline:12px;font-size:13px}
+}
+@media(max-width:960px){
+ #wa-nav .wa-wrap {height:68px}
+ #wa-nav .wa-tools {gap:7px}
+}
+@media(max-width:420px){
+ #wa-nav .wa-tools {gap:3px}
+ #wa-nav #wa-menu {width:36px}
+}
+body[data-wa] #fyiChatBtn {font-size:0;gap:0;padding:11px;min-width:46px;min-height:46px;justify-content:center}
+body[data-wa] #fyiChatBtn svg {width:21px;height:21px}
+@media(hover:hover){body[data-wa] #fyiChatBtn:is(:hover,:focus-visible){font-size:14px;gap:9px;padding:11px 18px}}
+html[data-tier=lean] #guide-menu * {transition:none}

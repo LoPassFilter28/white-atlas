@@ -1,0 +1,34 @@
+body[data-wa] .glide-trigger,#holiday-filter {
+ display:flex;justify-content:space-between;align-items:center;gap:12px;
+ width:100%;min-height:46px;padding:10px 14px;border-radius:12px;
+ font:650 15px/1.35 var(--wa-font);color:var(--wa-ink);background:var(--wa-sheet);border:1px solid var(--wa-rule);cursor:pointer
+}
+
+body[data-wa] .select-wrap .glide-trigger {padding:23px 14px 7px 12px;min-height:56px;text-align:left}
+body[data-wa] .select-wrap label {font:750 10px/1.3 var(--wa-font);top:8px;color:var(--wa-note)}
+body[data-wa] .glide-trigger:after {content:"";width:7px;height:7px;border:solid currentColor;border-width:0 1.6px 1.6px 0;rotate:45deg;margin:-4px 3px 0 0}
+body[data-wa] .glide-trigger[aria-expanded=true] {border-color:var(--wa-accent)}
+body[data-wa] .glide-options {
+ position:fixed;inset:auto;box-sizing:border-box;margin:0;padding:5px;border:1px solid var(--wa-rule);
+ background:var(--wa-sheet);color:var(--wa-ink);border-radius:15px;
+ box-shadow:0 12px 40px #010b0733;overflow:auto;overscroll-behavior:contain
+}
+
+.glide-options i {position:absolute;inset:0 5px auto;height:42px;background:var(--wa-tint);transition:transform .18s var(--wa-ease);border-radius:10px}
+body[data-wa] .glide-options button {position:relative;display:flex;align-items:center;justify-content:space-between;width:100%;background:none;color:inherit;font:600 14px/1.2 var(--wa-font);height:42px;text-align:left;padding:0 12px;cursor:pointer;border:none;outline:none}
+body[data-wa] .glide-options [aria-selected=true] {color:var(--wa-accent)}
+.glide-options [aria-selected=true]:after {content:"✓"}
+html:not([data-tier=lean]) .glide-options:popover-open {animation:pop-in .19s var(--wa-ease)}
+@keyframes pop-in {from {opacity:0;scale:.9}}
+body[data-wa] .photo-fold {display:flex;gap:9px;position:relative;margin:0;min-width:0;isolation:isolate}
+body[data-wa] .photo-fold figure {display:flex;flex-direction:column;flex:1 1 0;min-width:0;margin:0;position:relative;transition:flex-grow .58s var(--wa-ease)}
+body[data-wa] .photo-fold figure.expanded {flex-grow:3.6}
+body[data-wa] .photo-fold figure button {display:block;cursor:pointer;border-radius:18px;padding:0;position:relative;width:100%;height:clamp(300px,29vw,440px);overflow:hidden;background:#14251c;border:none;color:white}
+body[data-wa] .photo-fold button img {display:block;width:100%;height:100%;object-fit:cover;transition:transform .68s var(--wa-ease),filter .34s;transform:translateX(calc(var(--offset) * 5%)) scale(1.14);filter:brightness(.74)}
+body[data-wa] .photo-fold .expanded img {transform:none;filter:none}
+body[data-wa] .photo-fold figure:not(.expanded) :is(figcaption,svg) {display:none}
+body[data-wa] .photo-fold figure:not(.expanded) button:after {content:"+";position:absolute;bottom:16px;right:50%;translate:50%;font:500 30px/1 var(--wa-font);text-shadow:0 1px 6px #000}
+body[data-wa] .photo-fold figcaption {color:var(--wa-note);font:550 14px/1.45 var(--wa-font);margin-top:10px}
+body[data-wa] .photo-fold button svg {position:absolute;right:14px;bottom:14px;background:#0818119e;width:40px;height:40px;padding:10px;border-radius:50%;color:white}
+@media(max-width:740px){body[data-wa] .photo-fold figure button {height:clamp(222px,72vw,330px)}body[data-wa] .photo-fold {gap:6px}}
+html[data-tier=lean] :is(.glide-options,.photo-fold) * {transition:none!important}

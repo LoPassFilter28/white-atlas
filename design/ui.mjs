@@ -1,4 +1,9 @@
 const lines = {
+  explore:'<circle cx="12" cy="12" r="9.5"/><path d="m16 8-2.6 5.4L8 16l2.6-5.4Z"/>',
+  grid:'<rect x="3" y="3" width="7" height="7" rx="1.4"/><rect x="14" y="3" width="7" height="7" rx="1.4"/><rect x="3" y="14" width="7" height="7" rx="1.4"/><rect x="14" y="14" width="7" height="7" rx="1.4"/>',
+  map:'<path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3Zm6-3v15m6-12v15"/>',
+  spark:'<path d="M12 2Q13 11 22 12Q13 13 12 22Q11 13 2 12Q11 11 12 2Z" fill="currentColor"/>',
+  chevron:'<path d="m6 9 6 6 6-6"/>',
   search:'<circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 5.5 5.5"/>',
   next:'<path d="M4 12h16m-7-7 7 7-7 7"/>',
   prev:'<path d="M20 12H4m7-7-7 7 7 7"/>',
@@ -23,17 +28,28 @@ export function nav(page) {
   return `<div id="wa-nav">
     <div class="wa-wrap">
       ${logo}
-      <nav id="wa-links" aria-label="Main">${links.map(([name,url],i)=>`<a href="${url}" ${i===page?'aria-current="page"':''}>${name}</a>`).join('')}</nav>
+      <nav id="wa-links" aria-label="Main">${links.map(([name,url],i)=>`<a href="${url}" ${i===page?'aria-current="page"':''}>${icon(['explore','grid','map','calendar'][i])}<span>${name}</span></a>`).join('')}</nav>
       <div class="wa-tools">
         ${page===0?'':`<a class="wa-search" aria-label="Find places" href="/#heroSearch">${icon('search')}</a>`}
         <button type="button" id="wa-saved" aria-label="Saved places">${icon('save')}<span>Saved</span><small hidden></small></button>
         <button type="button" id="daybreak" aria-label="Dark mode" role="switch" aria-checked="true" title="Daybreak · Switch theme"><i></i><b></b></button>
-        <button type="button" id="wa-menu" aria-label="Menu" aria-expanded="false" aria-controls="wa-links">${icon('menu')}</button>
+        <button type="button" id="wa-menu" aria-label="Menu" aria-expanded="false" aria-controls="guide-menu" aria-haspopup="dialog">${icon('menu')}</button>
       </div>
     </div>
   </div>`
 }
-export const drawer = `<dialog id="wa-dialog" aria-labelledby="wa-title">
+const branches=[
+ ['Things to do',[['Local picks','local-picks'],['EDM & nightlife','edm'],['EDC Orlando','edc'],['Sports','sports'],['Parks & gardens','parks'],['Nature & springs','nature'],['History','history']]],
+ ['Plan a visit',[['Convention guide','convention'],['I-Drive playbook','i-drive-playbook'],['Downtown date night','downtown-date-night-guide'],['Winter Park for families','winter-park-family-guide'],['Universal for families','universal-family-guide']]],
+ ['Guide tools',[['Nearest first','nearest'],['What’s new','whats-new'],['District history','district-history'],['Privacy','privacy']]]
+]
+export const drawer = `<dialog id="guide-menu" aria-label="Explore 407 FYI">
+ <div class="gm-top">${logo}<button type="button" autofocus aria-label="Close menu">${icon('close')}</button></div>
+ <nav aria-label="Guide directory">
+ ${[...links,['Christmas in Orlando','/christmas.html']].map(([name,url],i)=>`<a style="--i:${i}" href="${url}">${name}${icon(i===4?'spark':'up')}</a>`).join('')}
+ ${branches.map(([name,list],i)=>`<details style="--i:${5+i}" ${i===0?'open':''}><summary>${name}${icon('chevron')}</summary><div>${list.map(([title,url])=>`<a href="/${url}.html">${title}</a>`).join('')}</div></details>`).join('')}
+ </nav>
+</dialog><dialog id="wa-dialog" aria-labelledby="wa-title">
   <div class="wa-dialog-head"><h2 id="wa-title">Saved places</h2><button aria-label="Close" type="button" data-wa-close>${icon('close')}</button></div>
   <div class="wa-dialog-body"></div>
 </dialog><div id="wa-toast" role="status"></div>`

@@ -12,6 +12,22 @@ for(const f of files) {
  count++
  const html=read('dist/'+f)
  assert.equal(html.match(/id="wa-nav"/g)?.length,1,f)
+ assert.equal(html.match(/id="guide-menu"/g)?.length,1,f)
+ if(f==='index.html'||f==='events.html')assert(html.includes('/christmas.html#unwrap'),f)
+ if(f==='edm.html'){
+   assert(html.includes('id="beams"')&&html.includes('id="tiles"'))
+   assert(html.includes('xmella.me/living-library'))
+   assert(files.has('guide/fx/night.js'))
+ }
+ if(f==='christmas.html'){
+   assert(files.has('guide/fx/season.js'))
+   assert.equal(html.match(/<article data-area=/g)?.length,6)
+   assert(read('dist/sitemap.xml').includes('407.fyi/christmas.html'))
+ }
+ if(['edc.html','venue/ava.html','venue/rusteak-thornton-park.html'].includes(f)){
+   assert(html.includes('class="photo-fold"'),f)
+   for(const [,src] of read(f).matchAll(/<img [^>]*src="([^"]+)"/g))assert(html.includes(src),src)
+ }
  for(const match of html.matchAll(/<script type="application\/ld\+json">([\s\S]+?)<\/script>/g)){
    JSON.parse(match[1])
    structured++

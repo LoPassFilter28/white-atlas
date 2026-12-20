@@ -76,7 +76,7 @@ export function home({places,areas,footer,season}) {
       <details><summary>Photo & design credits</summary>
         <p>Lake Eola by Mick Haupt at <a href="https://unsplash.com/photos/Ci8vCyxLXsQ">night</a> and <a href="https://unsplash.com/photos/kr0aojmITZc">sunrise</a> and <a href="https://unsplash.com/photos/I6-A1uDpkMc">Universal at sunset</a> by Agustin Leandro, via Unsplash. Mills 50 mural by PJSVEJDA, photographed by 407 FYI. The Wheel by ADellaGuardia (CC0).</p>
         <p>Guide covers adapted from AVA MediterrAegean, the 407 FYI music archive, <a href="https://commons.wikimedia.org/wiki/File:Orlando_City_SC_vs_Atlanta_United_by_timoteeburns_(20200905234512).jpg">timoteeburns</a> (stadium crop under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>), <a href="https://www.thedrivecollegepark.com/">College Park Main Street</a>, <a href="https://floridakayaktours.com/blue-springs-manatee-tours">Kayaking Florida</a> and the NYPL public domain archive.</p>
-        <p>Daybreak and Candy Icons from <a href="https://xmella.me/divino/">Divino</a>. Gallery inspired by <a href="https://reactbits.dev/components/liquid-drag">Liquid Drag</a>. Animation by <a href="https://motion.dev/">Motion</a>.</p>
+        <p>Daybreak and Candy Icons from <a href="https://xmella.me/divino/">Divino</a>. Gallery inspired by <a href="https://reactbits.dev/components/liquid-drag">Liquid Drag</a>. Menus, controls, galleries and nightlife effects inspired by or built with <a href="https://reactbits.dev/">React Bits</a>. Animation by <a href="https://motion.dev/">Motion</a>.</p>
       </details>
     </footer>
   </div>

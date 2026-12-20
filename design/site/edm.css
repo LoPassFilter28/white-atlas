@@ -1,0 +1,47 @@
+body[data-page=edm] header.hero {
+ position:relative;isolation:isolate;display:flex;align-items:center;min-height:clamp(600px,74vh,850px);
+ background:linear-gradient(90deg,#041510 0%,#061511e0 31%,#030d1155 80%),linear-gradient(0deg,#020d0ee8,transparent 50%),url('/assets/hero-edm.webp') 80% 50%/cover no-repeat #031310;
+ padding:88px 0;border-bottom:1px solid #5ff0cb5c
+}
+#beams,#tiles {position:absolute;inset:0;pointer-events:none;z-index:-1}
+#beams {mix-blend-mode:screen;opacity:.84;mask-image:linear-gradient(90deg,transparent 28%,#000 63%),linear-gradient(#000 66%,transparent 77%);mask-composite:intersect}
+body[data-page=edm] header.hero .hero-in {max-width:var(--wa-wrap);z-index:1;color:#fff8ea}
+body[data-page=edm] header.hero .hero-in h1 {font:800 clamp(75px,7.4vw,120px)/.91 var(--wa-display);letter-spacing:-.059em;max-width:11ch;text-wrap:initial;color:#fffbef}
+body[data-page=edm] .hero em {display:block;font-style:normal;color:#8ef3d4}
+body[data-page=edm] header.hero .hero-in .sub {max-width:49ch;margin:26px 0 16px;font-size:clamp(17px,1.42vw,22px)}
+body[data-page=edm] header.hero .fine {max-width:65ch;font-size:14px;color:#d3e3de}
+body[data-page=edm] header.hero .anchor-nav a {color:#fffaef;background:#0e201cc9;border:1px solid #fff4}
+body[data-page=edm] header.hero .anchor-nav a:hover {color:#8ef3d4;border-color:currentColor}
+.fx-toggle {position:absolute;bottom:24px;right:max(92px,5%);font:700 13px var(--wa-font);color:#fff;background:#051511aa;cursor:pointer;border:1px solid #fff5;border-radius:40px;padding:12px 19px}
+body[data-page=edm] #rooms .wk {font:700 clamp(23px,2.1vw,30px) var(--wa-display);letter-spacing:-.03em;margin:42px 0 12px;color:var(--wa-ink);text-transform:none}
+body[data-page=edm] #rooms .card {position:relative;border:0;border-top:1px solid var(--wa-rule);border-radius:0;padding:21px 50px 21px 0;background:none}
+body[data-page=edm] #rooms .card h3 {font-size:22px}
+body[data-page=edm] #rooms .card h3 a {color:var(--wa-ink);text-decoration:none}
+body[data-page=edm] #rooms .card h3 a:hover {color:var(--wa-accent);text-decoration:underline}
+body[data-page=edm] #rooms .cards {display:block;margin:0}
+.room-img {float:left;width:clamp(110px,15vw,210px);height:116px;object-fit:cover;border-radius:13px;margin:0 24px 0 0}
+#rooms article:after {content:"";display:block;clear:both}
+#rooms .wa-save {position:absolute;right:0;top:20px}
+#rooms .card .addr {color:var(--wa-accent);font-size:13px;margin-bottom:6px}
+.music-library {position:relative;isolation:isolate;background:linear-gradient(120deg,#031914,#194243,#302a5f);border-radius:22px;overflow:hidden;margin:52px auto 12px;width:var(--wa-wrap);max-width:1160px;color:#fff;padding:clamp(38px,6vw,88px) 6%}
+.music-library:before {content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(94deg,#021915f0,transparent 85%)}
+.music-library>div:nth-child(2) {position:relative}
+.music-library span {font:750 12px var(--wa-font);letter-spacing:.16em;text-transform:uppercase}
+.music-library h2 {font:750 clamp(38px,5vw,74px)/1 var(--wa-display);letter-spacing:-.05em;margin:12px 0 25px;color:white}
+.music-library a {display:inline-flex;align-items:center;gap:12px;color:#051914;background:#9effdf;border-radius:30px;padding:13px 21px;text-decoration:none;font:750 15px var(--wa-font)}
+.music-library a:hover {background:#fff}
+body[data-page=edm] .hero-in .hero-brand {font-weight:650}
+.music-library .fx-toggle {right:20px;bottom:20px}
+@media(max-width:760px){
+ body[data-page=edm] header.hero {padding:160px 0 88px;background-image:linear-gradient(0deg,#041711 25%,rgba(4,19,15,.76) 65%,#03151122 100%),url('/assets/hero-edm.webp');background-position:center,65% top;background-size:cover,auto 75%}
+ body[data-page=edm] header.hero .hero-in h1 {font-size:clamp(50px,13.4vw,78px)}
+ .music-library {padding-bottom:92px}
+ .music-library .fx-toggle,header.hero .fx-toggle {right:auto;left:6%}
+ html[data-tier=lean] body[data-page=edm] header.hero {padding:64px 0}
+ html[data-tier=lean] .music-library {padding-bottom:38px}
+ #beams {height:207px;mask-image:linear-gradient(#000 65%,transparent 77%)}
+ .room-img {float:none;width:100%;height:176px;margin:0 0 12px}
+ body[data-page=edm] #rooms .card {padding-right:0}
+ body[data-page=edm] #rooms .card h3 {padding-right:48px}
+ #rooms article:has(img) .wa-save {right:8px;top:28px}
+}

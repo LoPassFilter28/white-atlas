@@ -1,0 +1,67 @@
+body[data-page=christmas]{margin:0;font:500 16px/1.6 var(--wa-font)}
+#winter *,.winter-invite * {box-sizing:border-box}
+#winter :is(h1,h2,h3,p) {margin:0}
+#winter a,.winter-invite {text-decoration:none}
+.winter-invite,.winter-top {
+ --stars:radial-gradient(circle at 30% 20%,#ffe5ad 0 .8px,transparent 1.1px) 0 0/123px 83px,radial-gradient(circle at 70% 65%,#ffdf954d 0 1px,transparent 1.2px) 0 0/70px 51px;
+ color:#fff9eb;background:var(--stars),radial-gradient(ellipse at 70% 96%,#27674d 0%,transparent 58%),linear-gradient(125deg,#052e24,#0b4535 48%,#06201b)
+}
+a.winter-invite {display:flex;align-items:center;position:relative;gap:24px;padding:8px 3.2% 8px 1.5%;border-radius:18px;border:1px solid #cfa85b60;text-decoration:none;color:#fff9eb;isolation:isolate;overflow:hidden}
+.winter-invite img {width:100px;height:100px;object-fit:contain;transition:transform .45s var(--wa-ease)}
+.winter-invite:hover img {transform:scale(1.09) rotate(-5deg)}
+.winter-invite small,.winter-top p {display:block;color:#ffda94;font:750 11px/1.5 var(--wa-font);letter-spacing:.15em;text-transform:uppercase}
+.winter-invite strong {display:block;font:750 clamp(22px,2vw,32px)/1.1 var(--wa-display);letter-spacing:-.025em;margin-top:4px}
+.winter-invite .winter-tip {margin:auto;max-width:325px;font:550 15px/1.55 var(--wa-font);color:#deefe1}
+.winter-invite b,.winter-top a,#gift span {display:inline-flex;align-items:center;justify-content:center;gap:10px;white-space:nowrap;font:750 15px var(--wa-font);color:#ffda94}
+.winter-top {overflow:hidden;isolation:isolate;position:relative}
+.winter-top:before,.winter-top:after {content:"";position:absolute;z-index:-1;width:42vw;aspect-ratio:1;top:-45%;right:5%;border:1px solid #ffd88945;border-radius:50%;box-shadow:0 0 0 55px #ffd88909,0 0 0 110px #ffd88908,0 0 0 165px #ffd88906}
+.winter-top:after {right:auto;left:-36%;top:30%}
+.winter-top .wa-wrap {display:grid;grid-template-columns:1.2fr 1fr;align-items:center;padding:40px 0;min-height:440px}
+#winter h1 {font:800 clamp(62px,7.9vw,124px)/.96 var(--wa-display);letter-spacing:-.055em;padding:22px 0 32px}
+#winter h1 span {color:#ffcf7a}
+.winter-top a {color:#0a2218;background:#ffd483;padding:15px 23px;border-radius:30px}
+.winter-top a svg {rotate:90deg}
+#gift {display:grid;align-items:center;justify-items:center;position:relative;width:100%;max-width:480px;justify-self:center;aspect-ratio:1;padding:0;border:0;background:none;cursor:pointer}
+#gift :is(img,canvas){position:absolute;inset:0;width:100%;height:100%;transition:transform .45s var(--wa-ease)}
+#gift.playing img {visibility:hidden}
+#gift:hover img {transform:rotate(-4deg) scale(1.04)}
+#gift span {position:absolute;bottom:0;padding:10px 17px;border-radius:28px;min-height:44px;border:1px solid #ffffff50;background:#04251995}
+#outings {max-width:1130px;padding:56px 0 68px;outline:none!important}
+.winter-tools,.winter-tools>div,#winter footer {display:flex;align-items:center;justify-content:space-between;gap:16px}
+#winter h2 {font:750 clamp(32px,4vw,58px)/1.1 var(--wa-display);letter-spacing:-.045em}
+#winter .winter-tools>div {min-width:220px}
+#outings .season-note {color:var(--wa-note);max-width:68ch;padding:15px 0 34px}
+.season-count {display:block;font-weight:700}
+#winter article:not([hidden]) {display:grid;grid-template-columns:21% 1fr 19%;gap:3%;padding:36px 0;border-top:1px solid var(--wa-rule)}
+#winter h3 {font:720 clamp(24px,2.2vw,32px)/1.2 var(--wa-display);letter-spacing:-.03em}
+#winter article p {color:var(--wa-note);margin-top:10px;max-width:60ch}
+.season-date {font:750 18px/1.5 var(--wa-font);color:var(--wa-accent)}
+.season-date small {display:block;color:var(--wa-note);font-weight:600}
+.winter-actions {justify-self:end}
+.winter-actions a,#winter footer>a:last-child {display:flex;align-items:center;gap:12px;justify-content:space-between;min-height:44px;font-weight:700;font-size:15px;color:var(--wa-accent)}
+.winter-actions a:hover,#winter footer>a:last-child:hover {text-decoration:underline}
+.winter-actions svg {width:17px}
+#winter footer {border-top:1px solid var(--wa-rule);padding-top:28px;flex-wrap:wrap}
+@media(max-width:960px){
+ .winter-invite .winter-tip {display:none}
+ .winter-invite b {margin-left:auto}
+ .winter-top .wa-wrap {min-height:380px}
+ #winter article:not([hidden]) {grid-template-columns:1fr;gap:10px}
+ .season-date small {display:inline;margin-left:12px}
+ .winter-actions {display:flex;gap:24px;justify-self:start}
+}
+@media(max-width:680px){
+ a.winter-invite {margin-inline:0;gap:10px;padding:12px 9px}
+ .winter-invite img {width:68px;height:68px}
+ .winter-invite strong {font-size:20px}
+ .winter-invite b {font-size:0;gap:0}
+ .winter-invite small {font-size:10px}
+ .winter-top .wa-wrap {display:flex;flex-direction:column;text-align:center;padding:44px 0 24px}
+ #winter h1 {padding:15px 0 20px;font-size:clamp(50px,14vw,78px)}
+ #gift {width:min(94%,340px)}
+ #outings {padding:36px 0 52px}
+ .winter-tools {flex-wrap:wrap}
+ .winter-tools>div {width:100%}
+ .winter-top:before {width:85vw;top:40%;right:6%}
+ #winter article:not([hidden]) {padding:25px 0}
+}

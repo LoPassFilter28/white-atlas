@@ -1,0 +1,78 @@
+/* A single rhythm for browsing and reading. */
+html {scroll-padding-top:16px}
+body[data-wa] {text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+.wa-hero {border-bottom:1px solid var(--wa-rule)}
+.wa-lead h1 svg {display:none}
+.wa-lead h1 {letter-spacing:-.057em}
+.wa-shortcuts>* {background:none;border:none;border-radius:0;padding:0 10px;font-weight:700}
+.wa-shortcuts>*:first-child {padding-left:0}
+.wa-shortcuts>*:hover {color:#ffe4b3;background:none}
+.wa-shortcuts>* svg {width:18px;height:18px}
+.wa-shortcuts {margin-top:13px;gap:18px}
+.wa-overline {letter-spacing:.17em}
+.wa-section-head h2 {font-weight:720}
+.wa-cover {border-radius:15px}
+.wa-cover .wa-candy {width:39px;height:39px;transform:none}
+.wa-cover .wa-icon {opacity:0;transform:translate(-3px,3px);transition:opacity .35s,transform .35s}
+.wa-cover:is(:hover,:focus-visible) .wa-icon {opacity:1;transform:none}
+.wa-cover .wa-cover-img {filter:saturate(.88)}
+.wa-cover:after {background:linear-gradient(0deg,#010e0af0,#051b1266 42%,transparent 80%)}
+.wa-cover strong {letter-spacing:-.026em}
+#events-feature {margin-top:26px;padding:28px 16px;background:none;border:0;border-block:1px solid var(--wa-rule);border-radius:0}
+#events-feature p {color:var(--wa-note)}
+.wa-pick-grid article div {border-radius:15px}
+.wa-areas a {min-height:48px}
+.wa-areas a svg {transition:translate .2s}
+.wa-areas a:hover svg {translate:2px -2px}
+.wa-local time:before {content:"Orlando  ·  "}
+.calendar-gift {margin:42px auto 0;max-width:1160px}
+body[data-wa] .hero:not(.scene) .hero-brand {display:inline-block;margin-bottom:5px;color:var(--accent-ink)}
+body[data-wa] .sec .lede {font-size:clamp(16px,1.22vw,18px);line-height:1.7}
+body[data-wa] .sec .kicker {font:750 11px/1.5 var(--wa-font);letter-spacing:.15em;margin-bottom:9px}
+body[data-wa=venue] #story .facts {display:block;background:var(--wa-sheet);border:1px solid var(--wa-rule);border-radius:18px;padding:5px 23px}
+body[data-wa=venue] #story .fact {border-radius:0;padding:17px 0;border:none;background:none}
+body[data-wa=venue] #story .fact+.fact {border-top:1px solid var(--wa-rule)}
+body[data-wa=venue] #story .fact h3 {letter-spacing:.1em;font:750 12px var(--wa-font)}
+body[data-wa=venue] #story .fact p {font-size:15px}
+body[data-wa=venue] .wa-place-art {border-radius:18px}
+body[data-wa=venue] .wa-place-art img {width:clamp(80px,9vw,136px)}
+body[data-wa=venue] .vcard {padding:18px;border-radius:15px}
+body[data-wa=district] .vcard {border-radius:16px}
+body[data-wa=district] .wa-list-photo {border-radius:16px 16px 0 0}
+body[data-wa=archive] .photo-band {margin-bottom:12px}
+body[data-wa=archive] .category-pill {background:transparent;border-radius:14px}
+body[data-wa=archive] .category-pill[aria-pressed=true] {background:var(--wa-cta);color:#102118}
+body[data-wa=archive] .category-pill .wa-candy {filter:none}
+body[data-wa=archive] .location-btn svg {color:var(--wa-accent)}
+body[data-wa=archive] .list-shortcut {min-height:52px;border-radius:12px}
+body[data-wa=archive] .venue-quick-actions :is(a,button) {border-radius:12px;font-weight:700}
+body[data-wa=archive] .venue-row h2 {font-family:var(--wa-display);letter-spacing:-.025em}
+body[data-wa=archive] .filters-panel {overflow:visible}
+body[data-wa=archive] .venue {border-radius:16px}
+body[data-wa=archive] .venue .venue-quick-actions .wa-save {border-radius:12px}
+@media(min-width:1060px) {
+ .wa-front {min-height:clamp(416px,34vw,595px)}
+ body[data-page=index] #sections {padding-top:37px}
+ .wa-areas {gap:35px}
+ body[data-wa=archive] .finder {display:grid;grid-template-columns:1.4fr 1fr;align-items:start;gap:13px 15px}
+ body[data-wa=archive] .finder>* {grid-column:1/-1;min-width:0}
+ body[data-wa=archive] .finder .search-wrap {grid-column:1;margin:0}
+ body[data-wa=archive] .finder .location-bar {grid-column:2;grid-row:1;margin:0}
+ body[data-wa=archive] .finder .location-btn {min-height:58px;padding-block:8px;border-radius:14px}
+}
+@media(max-width:750px){
+ .wa-shortcuts {gap:10px}
+ .wa-shortcuts>* {padding-inline:3px}
+ .wa-shortcuts a:last-child {padding-right:0}
+ .wa-cover .wa-candy {width:34px;height:34px}
+ .wa-local time:before {content:none}
+ .wa-front {padding-bottom:15px}
+ .wa-lead h1 {margin-bottom:16px}
+ .wa-hero:after {background:linear-gradient(0deg,#091b15 0%,#091e18e0 32%,#091e1838 65%,transparent 78%),linear-gradient(180deg,#04131088,transparent 27%)}
+ #events-feature {padding:21px 4px;margin-top:18px}
+ body[data-wa=archive] .list-shortcut {display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:10px 14px}
+}
+@media(max-width:360px){
+ .wa-shortcuts {font-size:12px;gap:6px}
+ .wa-shortcuts>* {gap:4px}
+}

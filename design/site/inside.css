@@ -68,7 +68,7 @@ body[data-wa=district] header.hero:has(.hero-plate) {position:relative;isolation
 [data-wa=district] .hero.has-photo .hero-in h1 {color:#fffaec}
 body:is([data-wa=guide],[data-wa=district]) .hero .hero-brand {display:none}
 body:is([data-wa=guide],[data-wa=district]) header.hero .hero-in {width:var(--wa-wrap);max-width:none;margin:auto}
-body[data-wa=guide] header.hero:not(:has(.hero-img-wrap)) {padding:clamp(52px,6vw,94px) 0;min-height:0}
+body[data-wa=guide]:where(:not([data-page=edm])) header.hero:not(:has(.hero-img-wrap)) {padding:clamp(52px,6vw,94px) 0;min-height:0}
 body[data-wa=guide] header.hero:has(.scene-img) {padding-bottom:112px;isolation:isolate;background:#0a211b}
 body[data-wa=guide] header.hero:has(.scene-img) .scene-img {filter:brightness(.74)}
 body[data-wa=guide] header.hero:has(.scene-img):after {background:linear-gradient(90deg,#041910dc 0,#071d15a8 38%,transparent 85%),linear-gradient(0deg,#06140eb8,transparent 40%)}

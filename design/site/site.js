@@ -102,9 +102,15 @@ function savePlace(el){
   if(dialog.contains(el))openList()
   else toast(message)
 }
+const directory=one('#guide-menu')
+directory.addEventListener('close',()=>menu.setAttribute('aria-expanded','false'))
+directory.addEventListener('click',e=>{
+  if(e.target.closest('a,button')||e.clientX<directory.getBoundingClientRect().left)directory.close()
+})
 function setMenu(state){
   menu.setAttribute('aria-expanded',String(state))
-  one('#wa-links').classList.toggle('open',state)
+  if(state) directory.showModal()
+  else directory.close()
 }
 function paintSwitch(){
   daybreak.setAttribute('aria-checked',String(root.dataset.theme==='dark'))
@@ -128,12 +134,12 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){setMenu(false);menu.focus()}
 })
 document.addEventListener('click',async e=>{
-  if(!menu.contains(e.target))setMenu(false)
+
   const el=e.target.closest('[data-wa-save]')
   if(el)savePlace(el)
   if(e.target.closest('[data-wa-close]')||e.target===dialog)dialog.close()
   const photo=e.target.closest('[data-wa-expand]')
-  if(photo){
+  if(photo&&!photo.closest('.photo-fold')){
     show('Photo details',true)
     body.append(photo.querySelector('img').cloneNode(true),photo.parentNode.querySelector('figcaption').cloneNode(true))
   }
@@ -274,3 +280,19 @@ function setupSearch(){
  window.posthog?.capture?.('$pageview',{app_view:'home'})
 }
 if(one('#wa-home'))setupSearch()
+const dock=one('#wa-links')
+const tabs=Array.from(dock.children)
+function magnify(x){
+ if(root.dataset.tier!=='full')return
+ for(const tab of tabs){
+   const b=tab.getBoundingClientRect()
+   const amount=Math.max(0,1-Math.abs(x-b.left-b.width/2)/148)
+   tab.style.setProperty('--zoom',1+.38*amount**2)
+ }
+}
+dock.onpointermove=e=>magnify(e.clientX)
+dock.onpointerleave=()=>magnify(-500)
+dock.onfocusin=e=>{const b=e.target.getBoundingClientRect(); magnify(b.left+b.width/2)}
+dock.onfocusout=()=>magnify(-500)
+if(one('.photo-fold'))import('./fold.js').then(m=>m.setup(show,body))
+if(one('select')&&['archive','christmas'].includes(document.body.dataset.page))import('./select.js')
