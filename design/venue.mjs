@@ -1,4 +1,5 @@
-import {icon, candy, save} from './ui.mjs'
+import {icon, candy, save, placeArt} from './ui.mjs'
+import {photos} from './photos.mjs'
 
 // The source files own editorial copy, outbound links, photo credits and JSON-LD.
 // Only the region between the header and the write-up changes shape.
@@ -8,10 +9,11 @@ export function venue(source,id,place) {
   const title = old.match(/<h1>[\s\S]*?<\/h1>/)[0]
   const sub = old.match(/<p class="sub">[\s\S]*?<\/p>/)[0]
   const crumbs = old.match(/<p class="crumbs">[\s\S]*?<\/p>/)[0]
-  const caption = old.match(/<p class="hero-cap">[\s\S]*?<\/p>/)?.[0]
-  const image = old.match(/<img [^>]*>/)?.[0]
+  const extra=photos.get(id)
+  const caption = old.match(/<p class="hero-cap">[\s\S]*?<\/p>/)?.[0] || (extra&&`<p class="hero-cap">${extra.credit}</p>`)
+  const image = old.match(/<img [^>]*>/)?.[0] || (extra&&`<img src="${extra.src}" alt="${extra.alt}" fetchpriority="high">`)
   const directions = source.match(/<a class="action" href="https:\/\/www.google.com\/maps[^>]*>/)?.[0]
-  const art = {eat:'utensils',coffee:'coffee',drink:'moon',shop:'shopping-bag',stay:'bed',do:'tickets'}[place?.primary]||'compass'
+  const art = placeArt(place)
   const hero = `<header class="wa-wrap wa-place">
     <div class="wa-place-copy">
       ${crumbs}

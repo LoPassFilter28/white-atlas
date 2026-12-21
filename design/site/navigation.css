@@ -1,12 +1,14 @@
 /* Adaptations of Dock, Branched Menu and Staggered Menu for native links. */
 #wa-nav .wa-wrap {height:80px}
-#wa-nav #wa-menu {display:flex;width:40px;border-radius:12px}
-#wa-nav #wa-menu:hover {background:var(--wa-sheet)}
+#wa-nav #wa-menu {display:flex;flex:none;gap:9px;border-radius:12px;padding:0 16px;background:var(--wa-cta);color:#0b251a;font-weight:800;box-shadow:inset 0 1px 0 #fff6;transition:background .2s,transform .2s}
+#wa-nav #wa-menu:hover {background:#ffdc9e;color:#0b251a;transform:translateY(-2px)}
+#wa-menu svg {width:19px;height:19px}
 #wa-links {padding:4px;gap:2px;background:color-mix(in srgb,var(--wa-tint) 44%,transparent);border-radius:16px;box-shadow:inset 0 0 0 1px var(--wa-rule)}
 #wa-links a {display:flex;align-items:center;gap:9px;line-height:1;min-height:43px;padding:0 clamp(12px,1.25vw,24px);font-size:14px;letter-spacing:-.012em;border-radius:12px;color:var(--wa-ink);transition:background .25s}
 #wa-links a:after {display:none}
 #wa-links a[aria-current] {background:var(--wa-sheet);color:var(--wa-accent);box-shadow:0 1px 6px #0001,inset 0 0 0 1px var(--wa-rule)}
-#wa-links a svg {width:18px;height:18px;transform:scale(var(--zoom,1));transition:transform .24s cubic-bezier(.2,.85,.2,1.3)}
+#wa-links a svg {width:19px;height:19px;transform:translateY(calc((1 - var(--zoom,1))*9px)) scale(var(--zoom,1));transition:transform .24s cubic-bezier(.2,.85,.2,1.3)}
+#wa-links a:hover svg {color:var(--wa-accent)}
 #wa-links a:active svg {translate:0 2px}
 #wa-links a:hover {background:var(--wa-tint)}
 #wa-nav .wa-tools {gap:13px}
@@ -15,6 +17,8 @@ html:has(#guide-menu[open]) {overflow:hidden}
 #guide-menu::backdrop {background:#010e0ba6}
 .gm-top {display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:2;background:var(--wa-bg);padding:23px 8%;border-bottom:1px solid var(--wa-rule)}
 #guide-menu .wa-logo {font-size:28px}
+#guide-menu .gm-search {display:grid;place-items:center;width:44px;height:44px;margin-left:auto;margin-right:9px;color:var(--wa-ink)}
+#guide-menu .gm-search:hover {color:var(--wa-accent)}
 .gm-top button {display:grid;place-items:center;width:44px;height:44px;background:var(--wa-sheet);border:1px solid var(--wa-rule);border-radius:50%;color:inherit;cursor:pointer}
 #guide-menu nav {display:block;position:static;overflow:visible;margin:0;padding:18px 8% 56px;background:none;border:0}
 #guide-menu nav a,#guide-menu summary {text-decoration:none;cursor:pointer;color:inherit;position:relative;display:flex;align-items:center;justify-content:space-between;min-height:44px;padding:0;line-height:1.2}
@@ -35,7 +39,7 @@ html:not([data-tier=lean]) #guide-menu[open] nav>* {animation:gm-link .42s var(-
 html:not([data-tier=lean]) #guide-menu details[open] div {animation:gm-link .32s var(--wa-ease)}
 @keyframes gm-enter {from{transform:translateX(100%)}}
 @keyframes gm-link {from{opacity:0;transform:translateY(16px)}}
-@media(max-width:1150px){
+@media(max-width:1260px){
  #wa-nav .wa-wrap {width:93%;gap:10px}
  #wa-nav #wa-saved span {display:none}
  #wa-links a {padding-inline:12px;font-size:13px}
@@ -43,10 +47,32 @@ html:not([data-tier=lean]) #guide-menu details[open] div {animation:gm-link .32s
 @media(max-width:960px){
  #wa-nav .wa-wrap {height:68px}
  #wa-nav .wa-tools {gap:7px}
+ #wa-nav #wa-menu {width:auto;padding-inline:12px;gap:6px}
+ #wa-nav .wa-search {display:none}
+ #wa-links {display:flex;background:none;box-shadow:none;margin-left:auto;padding:0}
+ #wa-links a:not(:first-child) {display:none}
+ #wa-links a:first-child {padding:0 6px}
+}
+@media(max-width:520px){
+ #wa-nav .wa-wrap {gap:4px}
+ #wa-nav .wa-logo {font-size:23px}
+ #wa-nav .wa-logo img {width:30px;height:30px}
+ #wa-links a svg {display:none}
+ #wa-nav #wa-menu {padding-inline:9px;font-size:13px}
+ #wa-nav #wa-menu svg {width:16px}
+ #wa-nav #wa-saved {width:30px}
 }
 @media(max-width:420px){
  #wa-nav .wa-tools {gap:3px}
- #wa-nav #wa-menu {width:36px}
+ #wa-nav #daybreak {margin-inline:-4px 0;transform:scale(.78)}
+}
+@media(max-width:374px){
+ #wa-nav .wa-logo img {display:none}
+ #wa-nav #wa-menu {gap:4px;padding-inline:7px}
+}
+@media(max-width:340px){
+ #wa-nav #wa-menu svg {display:none}
+ #wa-nav .wa-tools {gap:0}
 }
 body[data-wa] #fyiChatBtn {font-size:0;gap:0;padding:11px;min-width:46px;min-height:46px;justify-content:center}
 body[data-wa] #fyiChatBtn svg {width:21px;height:21px}

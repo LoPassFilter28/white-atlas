@@ -1,4 +1,5 @@
 const lines = {
+  book:'<path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/>',
   explore:'<circle cx="12" cy="12" r="9.5"/><path d="m16 8-2.6 5.4L8 16l2.6-5.4Z"/>',
   grid:'<rect x="3" y="3" width="7" height="7" rx="1.4"/><rect x="14" y="3" width="7" height="7" rx="1.4"/><rect x="3" y="14" width="7" height="7" rx="1.4"/><rect x="14" y="14" width="7" height="7" rx="1.4"/>',
   map:'<path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3Zm6-3v15m6-12v15"/>',
@@ -20,20 +21,29 @@ const lines = {
 }
 export const icon = key => `<svg class="wa-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">${lines[key]}</svg>`
 export const candy = (name,size=42) => `<img class="wa-candy" src="/guide/art/${name}.svg" width="${size}" height="${size}" alt="">`
+export const categoryArt={
+ 'Seafood':'fish','American':'chef-hat','Latin & Caribbean':'citrus','Noodles & Southeast Asian':'bowl-chopsticks',
+ 'Burgers & sandwiches':'hamburger','Indian':'cooking-pot','Breakfast & brunch':'egg-fried','Bakeries':'croissant',
+ 'Fine dining & steak':'beef','Mexican':'flame','Nightlife & music':'music','Museums & landmarks':'landmark',
+ 'Japanese & sushi':'fish-symbol','Coffee & cafes':'coffee','Attractions':'tickets','Italian':'grape',
+ 'Parks & outdoors':'trees','Markets & shops':'shopping-bag','Sweets':'ice-cream-cone','Bars & lounges':'martini',
+ 'Chinese':'soup','BBQ':'drumstick','Pizza':'pizza','Hotels':'bed','Breweries':'beer','Mediterranean':'salad'
+}
+export const placeArt=place=>categoryArt[place?.category]||'utensils'
 export const escape = value => String(value).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;')
 export const save = (id,label='') => `<button type="button" data-wa-save="${id}" aria-pressed="false" class="wa-save" aria-label="Save place">${icon('save')}${label?'<span>Save</span>':''}</button>`
-const links = [['Explore','/'],['All places','/archive.html?all=1'],['Neighborhoods','/#districts'],['Events','/events.html']]
+const links = [['Stories','/stories.html'],['All places','/archive.html?all=1'],['Neighborhoods','/#districts'],['Events','/events.html']]
 export const logo = `<a class="wa-logo" aria-label="407 FYI home" href="/"><img src="/guide/mark.svg" alt="" width="43" height="43">407<span>.fyi</span></a>`
 export function nav(page) {
   return `<div id="wa-nav">
     <div class="wa-wrap">
       ${logo}
-      <nav id="wa-links" aria-label="Main">${links.map(([name,url],i)=>`<a href="${url}" ${i===page?'aria-current="page"':''}>${icon(['explore','grid','map','calendar'][i])}<span>${name}</span></a>`).join('')}</nav>
+      <nav id="wa-links" aria-label="Main">${links.map(([name,url],i)=>`<a href="${url}" ${i===page?'aria-current="page"':''}>${icon(['book','grid','map','calendar'][i])}<span>${name}</span></a>`).join('')}</nav>
       <div class="wa-tools">
-        ${page===0?'':`<a class="wa-search" aria-label="Find places" href="/#heroSearch">${icon('search')}</a>`}
+        ${page==='home'?'':`<a class="wa-search" aria-label="Find places" href="/#heroSearch">${icon('search')}</a>`}
         <button type="button" id="wa-saved" aria-label="Saved places">${icon('save')}<span>Saved</span><small hidden></small></button>
         <button type="button" id="daybreak" aria-label="Dark mode" role="switch" aria-checked="true" title="Daybreak · Switch theme"><i></i><b></b></button>
-        <button type="button" id="wa-menu" aria-label="Menu" aria-expanded="false" aria-controls="guide-menu" aria-haspopup="dialog">${icon('menu')}</button>
+        <button type="button" id="wa-menu" aria-expanded="false" aria-controls="guide-menu" aria-haspopup="dialog">${icon('menu')} Menu</button>
       </div>
     </div>
   </div>`
@@ -44,10 +54,10 @@ const branches=[
  ['Guide tools',[['Nearest first','nearest'],['What’s new','whats-new'],['District history','district-history'],['Privacy','privacy']]]
 ]
 export const drawer = `<dialog id="guide-menu" aria-label="Explore 407 FYI">
- <div class="gm-top">${logo}<button type="button" autofocus aria-label="Close menu">${icon('close')}</button></div>
+ <div class="gm-top">${logo}<a class="gm-search" href="/#heroSearch" aria-label="Search places">${icon('search')}</a><button type="button" autofocus aria-label="Close menu">${icon('close')}</button></div>
  <nav aria-label="Guide directory">
  ${[...links,['Christmas in Orlando','/christmas.html']].map(([name,url],i)=>`<a style="--i:${i}" href="${url}">${name}${icon(i===4?'spark':'up')}</a>`).join('')}
- ${branches.map(([name,list],i)=>`<details style="--i:${5+i}" ${i===0?'open':''}><summary>${name}${icon('chevron')}</summary><div>${list.map(([title,url])=>`<a href="/${url}.html">${title}</a>`).join('')}</div></details>`).join('')}
+ ${branches.map(([name,list],i)=>`<details style="--i:${5+i}"><summary>${name}${icon('chevron')}</summary><div>${list.map(([title,url])=>`<a href="/${url}.html">${title}</a>`).join('')}</div></details>`).join('')}
  </nav>
 </dialog><dialog id="wa-dialog" aria-labelledby="wa-title">
   <div class="wa-dialog-head"><h2 id="wa-title">Saved places</h2><button aria-label="Close" type="button" data-wa-close>${icon('close')}</button></div>

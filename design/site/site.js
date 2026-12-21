@@ -62,7 +62,7 @@ function item(parent,p,tag='a'){
   const glyph=/coffee|baker|dessert/.test(symbol)?'coffee':/bar|night/.test(symbol)?'moon':/hotel/.test(symbol)?'bed':/attraction|park|museum|sport/.test(symbol)?'tickets':'utensils'
   img.loading='lazy'
   img.alt=''
-  img.src=p[9]&&root.dataset.tier!=='lean'&&tag==='a'?'/assets/venue-'+id+'.webp':'/guide/art/'+glyph+'.svg'
+  img.src=p[9]&&root.dataset.tier!=='lean'&&tag==='a'?(typeof p[9]==='string'?p[9]:'/assets/venue-'+id+'.webp'):'/guide/art/'+glyph+'.svg'
   const text=node('span',name,el)
   node('small',district+' · '+category,text)
   return el
@@ -223,7 +223,9 @@ function setupSearch(){
  })
  document.addEventListener('click',e=>{if(!form.contains(e.target))close()})
  document.addEventListener('focusin',e=>{if(!form.contains(e.target))close()})
- if(location.hash==='#heroSearch')input.focus()
+ function focusSearch(){if(location.hash==='#heroSearch')input.focus()}
+ focusSearch()
+ window.addEventListener('hashchange',focusSearch)
  one('#wa-random').addEventListener('click',async()=>{
    try{
      const places=await getIndex()
@@ -280,6 +282,80 @@ function setupSearch(){
  window.posthog?.capture?.('$pageview',{app_view:'home'})
 }
 if(one('#wa-home'))setupSearch()
+const areaSearch=one('.area-search input')
+if(areaSearch){
+ const groups=Array.from(document.querySelectorAll('.area-group'))
+ const simplify=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'')
+ let expanded
+ function filterAreas(){
+   const q=simplify(areaSearch.value)
+   if(q&&!expanded)expanded=groups.map(g=>g.open)
+   groups.forEach((g,i)=>{
+     const links=Array.from(g.querySelectorAll('a'))
+     for(const a of links)a.hidden=!simplify(a.dataset.name).includes(q)&&!simplify(g.querySelector('strong').textContent).includes(q)
+     const count=links.filter(a=>!a.hidden).length
+     g.hidden=count===0
+     g.querySelector('small').textContent=count+(count===1?' area':' areas')
+     if(q)g.open=count>0
+     else if(expanded)g.open=expanded[i]
+   })
+   if(!q)expanded=null
+   one('.area-empty').hidden=groups.some(g=>!g.hidden)
+ }
+ areaSearch.addEventListener('input',filterAreas)
+ areaSearch.onkeydown=e=>{
+   if(e.key==='Enter'&&areaSearch.value.trim())one('.area-group:not([hidden]) a:not([hidden])')?.click()
+ }
+ filterAreas()
+}
+const library=one('.library .switchboard')
+if(library){
+ function choose(hash){
+   for(const a of library.children){
+     const active=a.hash===(hash==='#past'?'#past':'#today')
+     a.setAttribute('aria-current',active?'true':'false')
+     one(a.hash).hidden=!active
+   }
+ }
+ library.onclick=e=>{
+   const a=e.target.closest('a')
+   if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
+   e.preventDefault()
+   if(location.hash!==a.hash)history.pushState(null,'',a.hash)
+   choose(a.hash)
+ }
+ addEventListener('popstate',()=>choose(location.hash))
+ choose(location.hash)
+}
+// Without scripting the same links are an ordinary contents list below the article.
+const contents=one('#page-contents')
+if(contents&&one('.open-contents')){
+ const trigger=one('.open-contents')
+ trigger.setAttribute('aria-haspopup','dialog')
+ trigger.setAttribute('aria-controls','wa-dialog')
+ contents.hidden=true
+ trigger.onclick=e=>{
+   e.preventDefault()
+   show(contents.getAttribute('aria-label'))
+   const links=contents.cloneNode(true)
+   links.removeAttribute('id')
+   links.hidden=false
+   links.className='chapter-links'
+   body.append(links)
+   links.onclick=event=>{
+     const a=event.target.closest('a')
+     if(!a)return
+     dialog.close()
+     if(a.hash&&a.pathname===location.pathname){
+       const target=document.getElementById(decodeURIComponent(a.hash.slice(1)))
+       if(target){
+         if(!target.hasAttribute('tabindex'))target.tabIndex=-1
+         target.focus({preventScroll:true})
+       }
+     }
+   }
+ }
+}
 const dock=one('#wa-links')
 const tabs=Array.from(dock.children)
 function magnify(x){

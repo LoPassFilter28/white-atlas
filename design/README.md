@@ -11,6 +11,10 @@ For a layout change, edit `design/venue.mjs` and `design/site/inside.css` once. 
 ## Other entry points
 
 - `home.mjs` holds the front page layout, gallery links, guide covers and picks. Existing head metadata, calendar season, neighborhood groups, footer and ChatFYI come from the root HTML sources.
+- `stories.mjs` pairs the illustrated district guides with their historical articles using the directory in `history.html`. The switch on `/stories.html` selects `#today` or `#past`. The chapter dialog uses the source page’s original links. They remain available at the end of the article if JavaScript is disabled.
+- `archive.html` has a single neighborhood selector. Its value feeds the list, map, URL, copy and export functions. The desktop Glide control and the touch picker use that same select. For a quick check, start at `/archive.html?district=winter-garden`, select Eat, clear Eat, reset all filters and use Back.
+- `photos.mjs` records the additional image sources, authors, licenses and alternative text. The build adds these to the published place data. Five entries reuse existing local photographs. For a new asset, place the image at `assets/venue-<id>.webp`. Check the venue, finder, archive and saved list after rebuilding. Places without a photograph use Divino category artwork from `ui.mjs`.
+- `site/reading.css` styles the home directory, Stories, reading tools and shared links. `site/listings.css` handles the archive and finder cards. The finder build uses the directory description and the venue's directions when a hand-edited listing lacks them.
 - `ui.mjs` holds shared markup, theme and performance selection. `site/base.css` and `site/site.js` serve all routes. `site/home.css` only loads on the homepage.
 - `site/gallery.js` supports a static mode, a standard crossfade, and a desktop WebGL mode. Only the last mode requests `liquid.js` on interaction. It has no continuous render loop. Reduced motion, low memory, Data Saver and slow connections use the static transition.
 - Candy SVGs were exported from Divino’s icon set, with the relevant notices inside the SVGs. Daybreak is adapted from its spring switch. `motion.js` bundles Motion 15.0.3's `animate` export from `motion/mini` with esbuild. Its license is included. The original shader takes inspiration from [Liquid Drag](https://reactbits.dev/components/liquid-drag). Photo credits are in the home footer and guide pages.
@@ -26,5 +30,7 @@ For a layout change, edit `design/venue.mjs` and `design/site/inside.css` once. 
 ### Rebuilding the optional graphics
 
 For effect changes, copy `design/effects` to a scratch folder as `effects`. Extract the supplied Gift Box TypeScript archive there as `gift/GiftBox`. Put the [Laser Flow](https://reactbits.dev/animations/laser-flow) and [Acid Squares](https://reactbits.dev/backgrounds/acid-squares) JS + CSS source files and the React Bits license as `LICENSE.txt` in the scratch `effects` directory. Keep these inputs outside the published site.
+
+The holiday renderer reserves 30% extra space on each side for the burst. Keep the zoom calculation in `effects/season.js`, the canvas dimensions in `site/winter.js` and the edge mask in `site/winter.css` in sync. Test halfway through the burst as well as at the end.
 
 From the scratch folder run `npm install --no-save esbuild@0.28.2 react@19.3.1 react-dom@19.3.1 three@0.187.0` and `node effects/rebuild.cjs`. Review and copy the generated `site/fx` files into `design/site/fx`. Use the regular static build to test. Notices ship with the bundles at `/guide/fx/licenses.txt`.

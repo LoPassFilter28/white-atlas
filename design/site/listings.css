@@ -1,0 +1,105 @@
+
+/* Keep actions on the baseline with or without a photo or long address. */
+body[data-wa=district] .vlist {align-items:stretch;gap:22px}
+@media(min-width:1100px){
+ body[data-wa=district] #top-picks .vlist:has(>article:nth-child(3):last-child) {grid-template-columns:repeat(3,minmax(0,1fr))}
+ body[data-wa=district] #top-picks .vlist:has(>article:nth-child(3):last-child) .wa-list-photo {height:clamp(174px,14vw,215px)}
+}
+body[data-wa=district] .vcard {display:flex;flex-direction:column;padding:0 22px 12px;background:var(--wa-sheet);border:1px solid var(--wa-rule);overflow:hidden}
+body[data-wa=district] .wa-list-photo {flex:none;height:clamp(178px,17vw,236px);margin:0 -22px 20px;border-radius:0}
+body[data-wa=district] .wa-list-photo img {height:100%}
+body[data-wa] .illustrated,body[data-wa=archive] .venue-photo.no-photo {position:relative;display:grid;place-items:center;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% 100%,#d0a54f33,transparent 100%),var(--wa-tint)}
+body[data-wa] .illustrated:before,body[data-wa=archive] .venue-photo.no-photo:before {content:"";position:absolute;inset:0;z-index:-1;background:repeating-radial-gradient(ellipse 85% 115% at 15% 115%,transparent 0 14px,var(--wa-rule) 15px,transparent 16px 23px);opacity:.62}
+body[data-wa] :is(.wa-list-photo,.vcard2-photo).illustrated img,body[data-wa=archive] .venue-photo.no-photo img.wa-candy {width:clamp(52px,22%,86px);height:auto;position:static;object-fit:contain;transform:rotate(-7deg);transition:transform .45s var(--wa-ease)}
+body[data-wa] :is(.wa-list-photo,.vcard2-photo).illustrated:hover img {transform:rotate(4deg) scale(1.09)}
+body[data-wa=district] .vcard h3 {padding:0;margin:0;font:740 clamp(22px,1.9vw,27px)/1.15 var(--wa-display);letter-spacing:-.024em}
+body[data-wa=district] .vcard h3 .badge {margin-left:6px;white-space:nowrap;vertical-align:middle}
+body[data-wa=district] .vcard .meta {margin:6px 0;font-size:14px;line-height:1.4}
+body[data-wa=district] .vcard .addr {font-size:14px;line-height:1.5;margin:0 0 17px}
+body[data-wa=district] .vcard .wa-save {width:44px;height:44px;box-shadow:0 3px 10px #0002}
+body[data-wa=district] .place-notes {margin:auto 0 0;border-top:1px solid var(--wa-rule)}
+.place-notes summary {min-height:46px;font:700 15px var(--wa-font)}
+.place-notes summary:hover {color:var(--wa-accent)}
+body[data-wa=district] .vcard .dirs {border-top:1px solid var(--wa-rule);margin:0;line-height:1.25;overflow-wrap:anywhere}
+body[data-wa=district] .dirs a {display:inline-flex;max-width:100%;align-items:center;min-height:44px;text-decoration:none}
+body[data-wa=district] .dirs a:hover {text-decoration:underline}
+body[data-wa=district] .ask-tabs {display:flex;flex-wrap:wrap;padding:5px;gap:5px;background:var(--wa-tint);border-radius:15px;width:fit-content;max-width:100%}
+body[data-wa=district] .ask-tab {border:none;border-radius:10px;min-height:44px;padding:8px 16px;font:740 14px var(--wa-font);background:none;color:var(--wa-ink)}
+body[data-wa=district] .ask-tab[aria-selected=true] {background:var(--wa-cta);color:#0b2519}
+body[data-wa=district] .ask-box {background:none;padding:0;border:none}
+body[data-wa=district] .ask-near {border-radius:11px}
+body[data-wa=archive] .list-shortcuts {display:grid;grid-template-columns:minmax(260px,1.5fr) 1fr 1fr;align-items:stretch;gap:12px}
+body[data-wa=archive] .list-shortcuts .select-wrap {min-width:0}
+body[data-wa=archive] .list-shortcut {padding-inline:16px;font-size:14px}
+body[data-wa=archive] .list-shortcut[aria-pressed=true] {background:var(--wa-cta);color:#102619}
+body[data-wa=archive] .list-shortcut[aria-pressed=true] span {color:inherit}
+body[data-wa=archive] .category-pills {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;background:var(--wa-sheet);border:1px solid var(--wa-rule);border-radius:16px;padding:5px}
+body[data-wa=archive] .category-pill {border-radius:11px;border:0;color:var(--wa-ink);font-size:14px;font-weight:730;min-height:46px;padding:7px 2px;white-space:normal;line-height:1.15}
+body[data-wa=archive] .category-pill:not([aria-pressed=true]):hover {background:var(--wa-tint)}
+body[data-wa=archive] .category-pill .wa-candy {transition:transform .28s var(--wa-ease);width:24px;height:24px}
+body[data-wa=archive] .category-pill:hover .wa-candy {transform:translateY(-3px) rotate(-5deg) scale(1.1)}
+body[data-wa=archive] .summary {display:flex;align-items:center;justify-content:start;gap:14px;padding:22px 0 14px;scroll-margin-top:76px}
+body[data-wa=archive] .summary #resultCount {font:750 clamp(23px,2vw,30px)/1 var(--wa-display);letter-spacing:-.03em}
+body[data-wa=archive] .summary #filterNote {text-align:left;max-width:none;flex:1;font:600 14px/1.35 var(--wa-font)}
+body[data-wa=archive] .summary .copy-list {border:0;background:none;color:var(--wa-accent);padding:0 6px;min-height:44px;white-space:nowrap}
+body[data-wa=archive] .view-tab.export-tab {border-radius:11px;height:44px}
+body[data-wa=archive] .topbar-home {display:none}
+body[data-wa=archive] .footer {display:grid;grid-template-columns:1fr 2fr;gap:32px}
+body[data-wa=archive] :is(.venue-quick-actions,.venue-detail,.filters-body) :is(button,a) {border-radius:9px}
+body[data-wa=archive] .venue-history {border-radius:0}
+body[data-wa=archive] .district-cards,body[data-wa=archive] #venueList {align-items:stretch}
+body[data-wa=archive] .venue:not(.open) {display:flex;flex-direction:column}
+body[data-wa=archive] .venue:not(.open) .venue-row {flex:1}
+/* Full directories reserve less room for artwork than the featured picks. */
+body[data-wa=district] #places .vcard {display:grid;grid-template-columns:104px minmax(0,1fr) 44px;grid-template-rows:auto auto 1fr auto auto;column-gap:15px;padding:17px 17px 6px;align-content:start}
+body[data-wa=district] #places .vcard .wa-list-photo {grid-column:1;grid-row:1/4;height:106px;border-radius:11px;margin:0 0 15px}
+body[data-wa=district] #places .wa-list-photo.illustrated img {width:52%}
+body[data-wa=district] #places .vcard h3 {grid-column:2;grid-row:1;align-self:start;font-size:21px}
+body[data-wa=district] #places .vcard .meta {grid-column:2/4;grid-row:2;padding-right:36px}
+body[data-wa=district] #places .vcard .addr {grid-column:2/4;grid-row:3}
+body[data-wa=district] #places .vcard .place-notes {grid-column:1/-1;grid-row:4}
+body[data-wa=district] #places .vcard .dirs {grid-column:1/-1;grid-row:5}
+body[data-wa=district] #places .wa-save {position:static;grid-row:1/3;grid-column:3;align-self:start}
+body[data-wa=district] #places .vcard:nth-child(odd):has(+.vcard details[open]),
+body[data-wa=district] #places .vcard:nth-child(odd):has(details[open])+.vcard {align-self:start}
+body[data-wa=archive] .topbar-title {display:block}
+@media(max-width:1000px){
+ body[data-wa=district] #places .vcard {grid-template-columns:74px minmax(0,1fr) 44px;column-gap:12px;padding:13px 13px 6px}
+ body[data-wa=district] #places .vcard .wa-list-photo {height:80px}
+ body[data-wa=district] #places .vcard h3 {font-size:19px}
+}
+@media(max-width:620px){
+ body[data-wa=archive] .topbar-title {white-space:normal;text-wrap:balance}
+ body[data-wa=archive] .list-shortcuts select {border-radius:12px}
+ body[data-wa=archive] .photo-band {display:none}
+ body[data-wa=archive] .view-tab.export-tab {min-width:56px}
+}
+@media(min-width:1060px){
+ body[data-wa=archive] .finder :is(.category-pills,.list-shortcuts,.filters-panel) {margin-top:0}
+ body[data-wa=archive] .finder {gap:10px 16px}
+}
+@media(max-width:900px){
+ body[data-wa=archive] .list-shortcut {display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:8px 12px;gap:2px}
+ body[data-wa=archive] .category-pill {flex-direction:column;gap:4px;font-size:12px}
+}
+@media(max-width:680px){
+ body[data-wa=archive] .list-shortcuts {grid-template-columns:1fr 1fr;gap:8px}
+ body[data-wa=archive] .list-shortcuts .select-wrap {grid-column:1/-1}
+ body[data-wa=archive] .category-pills {grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
+ body[data-wa=archive] .category-pill {flex-direction:row;gap:5px}
+ body[data-wa=archive] .category-pill .wa-candy {width:20px;height:20px}
+ body[data-wa=archive] .summary {gap:8px;flex-wrap:wrap}
+ body[data-wa=archive] .summary #filterNote {font-size:12px;flex:0 0 100%;order:3}
+ body[data-wa=archive] .summary .copy-list {margin-left:auto}
+ body[data-wa=archive] .view-toggle {padding:4px}
+ body[data-wa=archive] .view-toggle .view-tab {font-size:13px;min-height:38px;padding:0 10px;gap:4px}
+ body[data-wa=archive] .view-tab svg {display:none}
+ body[data-wa=archive] .view-tab.export-tab {display:flex;font-size:13px;padding:6px 8px}
+ body[data-wa=archive] .topbar {gap:6px}
+ body[data-wa=archive] .topbar-title {line-height:1.2;font-size:16px}
+ body[data-wa=archive] .footer {grid-template-columns:1fr}
+ body[data-wa=district] .vcard {padding:0 17px 8px}
+ body[data-wa=district] .wa-list-photo {margin:0 -17px 18px}
+ body[data-wa=district] .ask-tabs {display:grid;width:100%;grid-template-columns:1fr 1fr}
+ body[data-wa=district] .ask-tab {padding-inline:7px;font-size:13px;white-space:normal}
+}

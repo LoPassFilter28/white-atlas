@@ -1,4 +1,6 @@
 import {icon, candy, save, escape, logo} from './ui.mjs'
+import {neighborhoods} from './stories.mjs'
+import {photoCredits} from './photos.mjs'
 
 const guides = [
   ['Local picks','local-picks','food','star','The places a local sends you to first.'],
@@ -14,7 +16,7 @@ const slides = [
   ['Universal Orlando','universal-district-guide','islands','Coaster tracks over the lagoon at sunset'],
   ['International Drive','i-drive-playbook','wheel','The illuminated wheel on International Drive']
 ]
-export function home({places,areas,footer,season}) {
+export function home({places,areas,footer,season,records}) {
  const choices = ['ava','quesa-loco','rusteak-thornton-park','boxi-park'].map(id=>places.find(p=>p.id===id)).filter(Boolean)
  return `<main id="wa-home">
   <section class="wa-hero" aria-label="Orlando highlights" aria-roledescription="carousel">
@@ -67,16 +69,22 @@ export function home({places,areas,footer,season}) {
         <h3>${escape(p.name)}</h3><span>${escape(p.district)} · ${escape(p.category)}</span></a>
         ${save(p.id)}</article>`).join('')}</div>
     </section>
-    <section id="districts" class="wa-block">
-      <div class="wa-section-head"><h2>Neighborhoods & beyond</h2></div>
-      <div class="wa-areas">${areas.map(([title,links])=>`<div><h3>${title}</h3>
-        ${links.map(([label,url])=>`<a href="${url}">${label} ${icon('up')}</a>`).join('')}</div>`).join('')}</div>
-    </section>
-    <footer class="wa-foot">${footer.replace('All 12 sections','All neighborhoods').replace('<strong>407 FYI</strong>',logo).replace(' · Details',' Details')}
+    <a class="story-invite" href="/stories.html">
+      <div class="postcards" aria-hidden="true">${['winter-park','disney-springs','mills-50'].map(key=>`<img src="${records.find(r=>r.key===key).src}" alt="" loading="lazy">`).join('')}</div>
+      <div><span class="folio">District guides & local history</span><h2>Orlando stories</h2></div>
+      <b>Read the stories ${icon('next')}</b>
+    </a>
+    ${neighborhoods(areas,records)}
+    <footer class="wa-foot">${footer.slice(footer.indexOf('<div class="foot-col foot-main">')).replace('<strong>407 FYI</strong>',logo).replace(' · Details',' Details')}
+      <nav class="foot-about" aria-label="More about the guide">
+        <a href="/whats-new.html">What’s new</a><a href="/archive.html?flashbacks=1">Flashbacks</a><a href="/archive.html?export=1">Export the guide</a>
+      </nav>
       <details><summary>Photo & design credits</summary>
         <p>Lake Eola by Mick Haupt at <a href="https://unsplash.com/photos/Ci8vCyxLXsQ">night</a> and <a href="https://unsplash.com/photos/kr0aojmITZc">sunrise</a> and <a href="https://unsplash.com/photos/I6-A1uDpkMc">Universal at sunset</a> by Agustin Leandro, via Unsplash. Mills 50 mural by PJSVEJDA, photographed by 407 FYI. The Wheel by ADellaGuardia (CC0).</p>
         <p>Guide covers adapted from AVA MediterrAegean, the 407 FYI music archive, <a href="https://commons.wikimedia.org/wiki/File:Orlando_City_SC_vs_Atlanta_United_by_timoteeburns_(20200905234512).jpg">timoteeburns</a> (stadium crop under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>), <a href="https://www.thedrivecollegepark.com/">College Park Main Street</a>, <a href="https://floridakayaktours.com/blue-springs-manatee-tours">Kayaking Florida</a> and the NYPL public domain archive.</p>
-        <p>Daybreak and Candy Icons from <a href="https://xmella.me/divino/">Divino</a>. Gallery inspired by <a href="https://reactbits.dev/components/liquid-drag">Liquid Drag</a>. Menus, controls, galleries and nightlife effects inspired by or built with <a href="https://reactbits.dev/">React Bits</a>. Animation by <a href="https://motion.dev/">Motion</a>.</p>
+        <p>Daybreak, Candy Icons, Switchboard, Glass Dock and Postcards adapted from <a href="https://xmella.me/divino/">Divino</a>. Gallery inspired by <a href="https://reactbits.dev/components/liquid-drag">Liquid Drag</a>. Menus, controls, galleries and nightlife effects inspired by or built with <a href="https://reactbits.dev/">React Bits</a>. Animation by <a href="https://motion.dev/">Motion</a>.</p>
+        <p>See <a href="/stories.html">district photo credits</a> and the <a href="/winter-garden-finder.html">Winter Garden photograph</a>.</p>
+        ${photoCredits()}
       </details>
     </footer>
   </div>

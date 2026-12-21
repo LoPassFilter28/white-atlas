@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="112" height="112" viewBox="-2 -2.5 28 29" role="img" aria-label="soup" style="filter:hue-rotate(0deg)"><defs><g id="dvsoup-0j"><path d="M11.248 3c.273.1.808.53.747 1.36-.05.83-.938 1.2-.989 2.02-.06.78.333 1.24.727 1.62"/><path d="M16.252 3c.268.1.794.53.745 1.36-.06.83-.923 1.2-.993 2.02-.05.78.338 1.24.725 1.62"/><path d="M19.5 12 22 6"/><path d="M4 12a1 1 0 0 0-.99 1.133A9 9 0 0 0 12 21a9 9 0 0 0 8.99-7.867A1 1 0 0 0 20 12z"/><path d="M6.252 3c.268.1.794.53.745 1.36-.06.83-.923 1.2-.993 2.02-.05.78.338 1.24.735 1.62"/><path d="M7 21h10"/></g>
+ <linearGradient id="dvsoup-0r" gradientUnits="userSpaceOnUse" x1="6" y1="2" x2="13" y2="23"><stop offset="0" stop-color="#dddfff"/><stop offset="0.29" stop-color="#8e99ff"/><stop offset="0.62" stop-color="#5140ec"/><stop offset="0.85" stop-color="#5140ec"/><stop offset="1" stop-color="#8e99ff"/></linearGradient>
+ <linearGradient id="dvsoup-0e" gradientUnits="userSpaceOnUse" x1="6" y1="2" x2="20" y2="23"><stop offset="0" stop-color="#8e99ff"/><stop offset="0.3" stop-color="#33117c"/><stop offset="0.5" stop-color="#5140ec"/><stop offset="0.8" stop-color="#33117c"/><stop offset="1" stop-color="#5140ec"/></linearGradient>
+ <linearGradient id="dvsoup-0h" gradientUnits="userSpaceOnUse" x1="6" y1="2" x2="11" y2="23"><stop offset="0" stop-color="white"/><stop offset="0.42" stop-color="#dddfff"/><stop offset="0.9" stop-color="#8e99ff"/><stop offset="1" stop-color="#dddfff"/></linearGradient>
+ </defs><g stroke-linecap="round" stroke-linejoin="round" fill="none"><use href="#dvsoup-0j" x="0.38" y="1.11" stroke="#33117c" stroke-width="2.23" color="#8e99ff" fill="none" opacity="1" /><use href="#dvsoup-0j" x="0.18" y="0.57" stroke="url(#dvsoup-0e)" stroke-width="2.46" color="#8e99ff" fill="none" opacity="1" /><use href="#dvsoup-0j" x="0" y="0" stroke="url(#dvsoup-0r)" stroke-width="2.04" color="#8e99ff" fill="none" opacity="1" /><use href="#dvsoup-0j" x="-0.26" y="-0.36" stroke="#8e99ff" stroke-width="1.122" color="#8e99ff" fill="none" opacity="0.45" /><use href="#dvsoup-0j" x="-0.28" y="-0.51" stroke="url(#dvsoup-0h)" stroke-width="0.44880000000000003" color="#8e99ff" fill="none" opacity="0.88" /><use href="#dvsoup-0j" x="-0.35" y="-0.5508000000000001" stroke="white" stroke-width="0.32" color="#8e99ff" fill="none" opacity="0.92" stroke-dasharray="2.1 4 .5 7"/></g><!-- Lucide v1.94.0 · https://lucide.dev/icons/soup
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+
+Feather · The MIT License (MIT)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.--></svg>

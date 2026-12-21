@@ -23,7 +23,15 @@ a.winter-invite {display:flex;align-items:center;position:relative;gap:24px;padd
 .winter-top a svg {rotate:90deg}
 #gift {display:grid;align-items:center;justify-items:center;position:relative;width:100%;max-width:480px;justify-self:center;aspect-ratio:1;padding:0;border:0;background:none;cursor:pointer}
 #gift :is(img,canvas){position:absolute;inset:0;width:100%;height:100%;transition:transform .45s var(--wa-ease)}
+#gift canvas {
+ inset:-30%;width:160%;height:160%;pointer-events:none;
+ /* Let the sparks dissipate and the lid lift away before the hero crops them. */
+ mask-image:radial-gradient(closest-side,#000 71%,transparent 99%),linear-gradient(transparent 14%,#000 23% 77%,transparent 86%);
+ mask-composite:intersect
+}
 #gift.playing img {visibility:hidden}
+#gift.replay img {animation:repack 1.1s var(--wa-ease) both}
+@keyframes repack {0%,55%{opacity:0;transform:scale(.88)}100%{opacity:1;transform:none}}
 #gift:hover img {transform:rotate(-4deg) scale(1.04)}
 #gift span {position:absolute;bottom:0;padding:10px 17px;border-radius:28px;min-height:44px;border:1px solid #ffffff50;background:#04251995}
 #outings {max-width:1130px;padding:56px 0 68px;outline:none!important}

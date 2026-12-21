@@ -1,11 +1,24 @@
 import {readFileSync,readdirSync} from 'node:fs'
 import assert from 'node:assert/strict'
 import path from 'node:path'
+import {photos} from './photos.mjs'
 const read = f=>readFileSync(f,'utf8')
 const files = new Set(readdirSync('dist',{recursive:true}).map(p=>p.replaceAll('\\','/')))
 const errors = new Map()
 let count=0, structured=0, venues=0
 const data=JSON.parse(read('places.json')).places
+const built=JSON.parse(read('dist/places.json')).places
+assert.equal(data.length,built.length)
+for(const p of built){
+ const url=p.photo?(p.photoUrl||'/assets/venue-'+p.id+'.webp'):'/guide/art/'+p.glyph+'.svg'
+ assert(files.has(url.slice(1)),p.id+' has missing artwork')
+ if(photos.has(p.id)){
+  const page=read('dist/venue/'+p.id+'.html')
+  assert(page.includes(photos.get(p.id).src)&&page.includes(photos.get(p.id).credit),p.id)
+ }
+}
+const areas=new Set(data.map(p=>p.district_id))
+let chapters=0, listings=0
 assert.equal(JSON.parse(read('dist/guide/find.json')).length,data.length)
 for(const f of files) {
  if(!f.endsWith('.html')) continue
@@ -13,6 +26,29 @@ for(const f of files) {
  const html=read('dist/'+f)
  assert.equal(html.match(/id="wa-nav"/g)?.length,1,f)
  assert.equal(html.match(/id="guide-menu"/g)?.length,1,f)
+ assert(html.includes('href="/stories.html"')&&html.includes(' Menu</button>'),f)
+ if(f==='index.html')assert.equal(html.match(/<a [^>]*data-name=/g)?.length,areas.size)
+ if(f==='stories.html'){
+  assert.equal(html.match(/<article>/g)?.length,24)
+  assert(read('dist/sitemap.xml').includes('407.fyi/stories.html'))
+ }
+ if(f==='archive.html'){
+   assert(html.includes('id="districtChoice"')&&!html.includes('id="districtTabs"'))
+ }
+ if(f.endsWith('-finder.html')){
+   for(const [card] of html.matchAll(/<article class="vcard">[\s\S]*?<\/article>/g)){
+     assert(card.includes('class="place-notes"')&&card.includes('class="dirs"'),f)
+     listings++
+   }
+ }
+ if(html.includes('class="open-contents"')){
+   const index=html.match(/<nav id="page-contents"[\s\S]*?<\/nav>/)?.[0]
+   assert(index,f+' has no contents list')
+   for(const [,id] of index.matchAll(/href="#([^"]+)"/g)){
+     assert(html.includes('id="'+id+'"'),f+' lacks '+id)
+     chapters++
+   }
+ }
  if(f==='index.html'||f==='events.html')assert(html.includes('/christmas.html#unwrap'),f)
  if(f==='edm.html'){
    assert(html.includes('id="beams"')&&html.includes('id="tiles"'))
@@ -46,5 +82,5 @@ for(const f of files) {
    if(!files.has(dest))errors.set(dest,f)
  }
 }
-console.log({count,structured,venues,missing:errors.size})
+console.log({count,structured,venues,chapters,listings,photos:built.filter(p=>p.photo).length,missing:errors.size})
 if(errors.size) {console.error([...errors].slice(0,18));process.exitCode=1}
