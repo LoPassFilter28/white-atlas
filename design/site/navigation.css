@@ -1,6 +1,6 @@
 /* Adaptations of Dock, Branched Menu and Staggered Menu for native links. */
 #wa-nav .wa-wrap {height:80px}
-#wa-nav #wa-menu {display:flex;flex:none;gap:9px;border-radius:12px;padding:0 16px;background:var(--wa-cta);color:#0b251a;font-weight:800;box-shadow:inset 0 1px 0 #fff6;transition:background .2s,transform .2s}
+#wa-nav #wa-menu {display:flex;flex:none;gap:9px;border-radius:var(--wa-radius);padding:0 16px;background:var(--wa-cta);color:#0b251a;font-weight:800;box-shadow:inset 0 1px 0 #fff6;transition:background .2s,transform .2s}
 #wa-nav #wa-menu:hover {background:#ffdc9e;color:#0b251a;transform:translateY(-2px)}
 #wa-menu svg {width:19px;height:19px}
 #wa-links {padding:4px;gap:2px;background:color-mix(in srgb,var(--wa-tint) 44%,transparent);border-radius:16px;box-shadow:inset 0 0 0 1px var(--wa-rule)}
@@ -19,7 +19,7 @@ html:has(#guide-menu[open]) {overflow:hidden}
 #guide-menu .wa-logo {font-size:28px}
 #guide-menu .gm-search {display:grid;place-items:center;width:44px;height:44px;margin-left:auto;margin-right:9px;color:var(--wa-ink)}
 #guide-menu .gm-search:hover {color:var(--wa-accent)}
-.gm-top button {display:grid;place-items:center;width:44px;height:44px;background:var(--wa-sheet);border:1px solid var(--wa-rule);border-radius:50%;color:inherit;cursor:pointer}
+.gm-top button {display:grid;place-items:center;width:44px;height:44px;background:var(--wa-sheet);border:1px solid var(--wa-rule);border-radius:var(--wa-radius);color:inherit;cursor:pointer}
 #guide-menu nav {display:block;position:static;overflow:visible;margin:0;padding:18px 8% 56px;background:none;border:0}
 #guide-menu nav a,#guide-menu summary {text-decoration:none;cursor:pointer;color:inherit;position:relative;display:flex;align-items:center;justify-content:space-between;min-height:44px;padding:0;line-height:1.2}
 #guide-menu nav>a,#guide-menu summary {font:700 clamp(22px,6vw,29px)/1.1 var(--wa-display);letter-spacing:-.03em;padding:14px 0}
@@ -60,11 +60,11 @@ html:not([data-tier=lean]) #guide-menu details[open] div {animation:gm-link .32s
  #wa-links a svg {display:none}
  #wa-nav #wa-menu {padding-inline:9px;font-size:13px}
  #wa-nav #wa-menu svg {width:16px}
- #wa-nav #wa-saved {width:30px}
+ #wa-nav #wa-saved {width:36px}
 }
 @media(max-width:420px){
  #wa-nav .wa-tools {gap:3px}
- #wa-nav #daybreak {margin-inline:-4px 0;transform:scale(.78)}
+ #wa-nav #daybreak {width:44px}
 }
 @media(max-width:374px){
  #wa-nav .wa-logo img {display:none}

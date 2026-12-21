@@ -1,6 +1,8 @@
 html {
   --wa-bg:#091b15; --wa-sheet:#11291f; --wa-tint:#193729; --wa-ink:#f9f4e4;
   --wa-accent:#ffce79; --wa-note:#b5c6b9; --wa-rule:#ffffff21; --wa-cta:#ffcd78;
+  --wa-radius:13px; --wa-compact:10px; --wa-large:18px;
+  --wa-edge:inset 0 1px 0 #fff3,inset 0 -1px 0 #0001,0 4px 12px -8px #0006;
   --wa-wrap:min(1312px,89%); --wa-ease:cubic-bezier(.18,.85,.28,1);
   --wa-font:Manrope,system-ui,sans-serif; --wa-display:Urbanist,Manrope,system-ui,sans-serif;
   color-scheme:dark;
@@ -36,17 +38,18 @@ body[data-wa] {background-color:var(--wa-bg); color:var(--wa-ink)}
 .wa-tools {gap:20px}
 #wa-nav button,#wa-nav .wa-search {min-height:44px;justify-content:center}
 #wa-saved {gap:7px;position:relative}
-#wa-saved small {border-radius:50px;padding:1px 6px;background:var(--wa-cta);color:#0b2115}
+#wa-saved small {border-radius:6px;padding:1px 6px;background:var(--wa-cta);color:#0b2115}
 #wa-nav #wa-menu {display:none}
 /* Daybreak, from Divino's spring control */
-#wa-nav #daybreak {width:62px;height:30px;min-height:30px;overflow:hidden;position:relative;background:linear-gradient(#3c9cde,#b7ecff);border-radius:22px;box-shadow:0 1px #fffc,inset 0 2px 4px #0f476b66;outline-offset:6px}
+#wa-nav #daybreak {width:54px;height:44px;min-height:44px;position:relative;border-radius:var(--wa-radius)}
+#daybreak>span {position:absolute;inset:5px 0;overflow:hidden;background:linear-gradient(#3c9cde,#b7ecff);border-radius:var(--wa-compact);box-shadow:inset 0 1px 3px #0f476b66}
 #daybreak i,#daybreak b {position:absolute;transition:.65s cubic-bezier(.26,.85,.24,1.2)}
-#daybreak i {width:24px;height:24px;top:3px;left:3px;background:radial-gradient(at 35% 22%,#fff7c5,#ffce44 49%,#fb9128);border-radius:50%;box-shadow:inset 0 1px 1.5px #fffa,0 2px 3px #40337266,0 0 0 3px #fff2,0 0 0 8px #fff2;z-index:1}
+#daybreak i {width:21px;height:21px;top:6px;left:5px;background:radial-gradient(at 35% 22%,#fff7c5,#ffce44 49%,#fb9128);border-radius:50%;box-shadow:inset 0 1px 1.5px #fffa,0 2px 3px #40337266,0 0 0 3px #fff2,0 0 0 8px #fff2;z-index:1}
 #daybreak b {width:22px;height:22px;bottom:-7px;right:-1px;background:white;border-radius:50%;box-shadow:-11px 4px white,-20px 5px white,-3px -5px #ffffff55,-17px -1px #ffffff55}
-[data-theme=dark] #wa-nav #daybreak {background:radial-gradient(1px 1px,#fff,transparent) 0 0/8px 9px,linear-gradient(130deg,#1d1948,#55519c);box-shadow:0 0 0 1px #ffffff3d,inset 0 2px 4px #0004}
-[data-theme=dark] #daybreak i {left:35px;background:radial-gradient(circle at 28% 36%,#a8a5c5 9%,transparent 11%),radial-gradient(circle at 70% 61%,#cac6e2 14%,transparent 16%),linear-gradient(#fafaff,#bfbcd9)}
+[data-theme=dark] #daybreak>span {background:radial-gradient(1px 1px,#fff,transparent) 0 0/8px 9px,linear-gradient(130deg,#1d1948,#55519c);box-shadow:0 0 0 1px #ffffff3d,inset 0 2px 4px #0004}
+[data-theme=dark] #daybreak i {left:calc(100% - 26px);background:radial-gradient(circle at 28% 36%,#a8a5c5 9%,transparent 11%),radial-gradient(circle at 70% 61%,#cac6e2 14%,transparent 16%),linear-gradient(#fafaff,#bfbcd9)}
 [data-theme=dark] #daybreak b {translate:0 30px}
-body[data-wa] .wa-save {display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;min-width:40px;font:700 13px var(--wa-font);color:var(--wa-ink);background:var(--wa-sheet);border-radius:30px;cursor:pointer;border:1px solid var(--wa-rule)}
+body[data-wa] .wa-save {display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;min-width:40px;font:700 13px var(--wa-font);color:var(--wa-ink);background:var(--wa-sheet);border-radius:var(--wa-radius);cursor:pointer;border:1px solid var(--wa-rule)}
 body[data-wa] .wa-save:is(:hover,[aria-pressed=true]) {color:var(--wa-accent)}
 .wa-save[aria-pressed=true] svg,#wa-saved:has(small:not([hidden])) svg {fill:currentColor}
 html:has(#wa-dialog[open]) {overflow:hidden}
@@ -55,10 +58,10 @@ html:has(#wa-dialog[open]) {overflow:hidden}
 #wa-dialog[open] {display:flex;flex-direction:column}
 #wa-dialog .wa-dialog-head {display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--wa-rule);gap:10px}
 #wa-dialog h2 {font:750 24px/1.1 var(--wa-display);margin:0;letter-spacing:-.03em;color:var(--wa-ink)}
-#wa-dialog button[data-wa-close] {width:40px;height:40px;background:var(--wa-tint);border-radius:50%;flex:none;text-align:center}
+#wa-dialog button[data-wa-close] {width:44px;height:44px;background:var(--wa-tint);border-radius:var(--wa-radius);flex:none;text-align:center}
 #wa-dialog .wa-dialog-body {overflow:auto;padding:12px 22px 22px}
 #wa-dialog p {font:550 15px/1.6 var(--wa-font);color:var(--wa-note);margin:10px 0 16px}
-#wa-dialog .wa-drawer-link {display:inline-flex;align-items:center;gap:10px;background:var(--wa-cta);color:#102317;padding:12px 18px;border-radius:32px}
+#wa-dialog .wa-drawer-link {display:inline-flex;align-items:center;gap:10px;background:var(--wa-cta);color:#102317;padding:12px 18px;border-radius:var(--wa-radius)}
 .wa-row {display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--wa-rule)}
 #wa-dialog .wa-result,.wa-result {display:flex;align-items:center;gap:12px;padding:12px 0;min-width:0;flex:1;font:700 15px/1.35 var(--wa-font);color:var(--wa-ink);text-decoration:none}
 .wa-result img {width:52px;height:52px;object-fit:cover;border-radius:12px}
@@ -71,9 +74,30 @@ html:has(#wa-dialog[open]) {overflow:hidden}
 #wa-dialog.wa-lightbox p {font-size:13px;position:static;max-width:none;padding:0;background:none}
 #wa-dialog.wa-lightbox .hero-credit {color:inherit}
 #wa-dialog.wa-lightbox a {color:var(--wa-accent);text-decoration:underline}
-#wa-toast:not(:empty) {position:fixed;z-index:2000;bottom:28px;left:50%;transform:translateX(-50%);background:var(--wa-sheet);border-radius:32px;border:1px solid var(--wa-rule);padding:12px 20px;box-shadow:0 10px 35px #0003}
-body[data-wa] #fyiChatBtn {background:var(--wa-cta);color:#10271c;border:1px solid #ffe3ac;box-shadow:0 5px 24px #0004;padding:10px 17px}
+body[data-wa]:has(#fyiChatBtn[aria-expanded=true]) #wa-toast {visibility:hidden}
+#wa-toast:not(:empty) {pointer-events:none;position:fixed;z-index:2000;bottom:28px;left:50%;transform:translateX(-50%);background:var(--wa-sheet);border-radius:var(--wa-radius);border:1px solid var(--wa-rule);padding:12px 20px;box-shadow:0 10px 35px #0003}
+body[data-wa] #fyiChatBtn {border-radius:var(--wa-radius);background:var(--wa-cta);color:#10271c;border:1px solid #ffe3ac;box-shadow:0 5px 24px #0004;padding:10px 17px}
 body[data-wa] .fyi-chat-send {background:var(--wa-cta);color:#11281c}
+/* Controls shared with the hand-edited guides, calendar, export sheet and chat. */
+body[data-wa] :is(.cal-nav button,.export-close,div.links a,.anchor-nav a,.theme-toggle,.selection-close,.map-tool,.zoom-stack button,.flashbacks-back,.fb-close,.view-btn,.reset-btn,.export-action) {border-radius:var(--wa-radius);min-height:44px}
+body[data-wa] :is(.cal-nav button,.fyi-chat-close) {min-width:44px;min-height:44px}
+body[data-wa] :is(.fyi-chat-close,.fyi-chat-send,.fyi-chat-input,.fyi-chat-chip) {border-radius:var(--wa-compact)}
+body[data-wa] .fyi-chat-close {background:var(--wa-tint);color:var(--wa-ink)}
+body[data-wa] .fyi-chat-chip {min-height:40px;padding:8px 12px}
+body[data-wa] .fyi-chat-input {min-width:0;font-size:16px}
+body[data-wa] :is(.badge,.chip,.tag,.flags span,.upd-tag,.sec-count) {border-radius:5px}
+body[data-wa] :is(.wa-save,.cal-nav button,.export-close,.fyi-chat-close,#wa-dialog [data-wa-close],.gm-top button):is(:hover,:focus-visible) {border-color:var(--wa-accent);color:var(--wa-accent)}
+/* A quiet highlight on the primary actions. Keep the moving reflection off long lists. */
+body[data-wa] :is(#wa-nav #wa-menu,#heroForm button,.venue-quick-actions .quick-page,.wa-place-tools a,.winter-top a,.open-contents) {
+  box-shadow:var(--wa-edge);
+  background-image:linear-gradient(160deg,#fff2,transparent 58%)
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference) {
+ html:not([data-tier=lean]) body[data-wa] :is(#wa-nav #wa-menu,#heroForm button,.wa-place-tools a,.winter-top a):hover {
+   background-image:radial-gradient(ellipse 72px 60px at var(--glint,50%) 0,#fff9,transparent),linear-gradient(160deg,#fff2,transparent 58%);
+   box-shadow:inset 0 1px 0 #ffffffe6,inset 0 -1px 0 #0001,0 4px 12px -8px #0006
+ }
+}
 body[data-wa] :focus-visible {outline:3px solid var(--wa-accent);outline-offset:4px}
 @media(max-width:960px){
  #wa-nav .wa-wrap {height:72px;gap:8px}
@@ -93,7 +117,7 @@ body[data-wa] :focus-visible {outline:3px solid var(--wa-accent);outline-offset:
  #wa-nav .wa-logo {font-size:27px}
  .wa-logo img {width:35px;height:35px;margin-right:5px}
  .wa-tools {gap:6px}
- #wa-nav #daybreak {transform:scale(.9)}
+ #wa-nav #daybreak {width:48px}
  body[data-wa] #fyiChatBtn {min-width:46px;min-height:46px;font-size:0;gap:0;padding:12px;justify-content:center;bottom:max(12px,env(safe-area-inset-bottom))}
  body[data-wa] #fyiChatBtn svg {width:20px;height:20px}
  #wa-dialog .wa-dialog-body {padding:10px 16px 20px}

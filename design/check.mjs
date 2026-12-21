@@ -34,6 +34,15 @@ for(const f of files) {
  }
  if(f==='archive.html'){
    assert(html.includes('id="districtChoice"')&&!html.includes('id="districtTabs"'))
+   const card=html.slice(html.indexOf('function card(p)'),html.indexOf('function districtMatches('))
+   assert.match(card,/class="venue-media"><button[^>]*data-wa-save=/)
+   assert.match(card,/class="venue-quick-actions">\s*<a class="quick-page"[\s\S]*?<a class="quick-directions"/)
+   for(const action of ['quick-ig','copy-place','flag-closure'])assert(card.includes('class="'+action+'"'),action)
+   assert(html.includes('<dialog class="export-layer"')&&html.includes("$('#exportLayer').showModal()"))
+   // A legacy phone rule once forced the whole action group into a single narrow column.
+   for(const [,css] of html.matchAll(/href="\/(guide\/[\w-]+\.css)"/g)){
+     assert.doesNotMatch(read('dist/'+css),/\.venue-quick-actions\s*\{(?:[^}]*;)?\s*width:\s*\d+px/i,css)
+   }
  }
  if(f.endsWith('-finder.html')){
    for(const [card] of html.matchAll(/<article class="vcard">[\s\S]*?<\/article>/g)){

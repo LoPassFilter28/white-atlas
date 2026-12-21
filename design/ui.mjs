@@ -42,7 +42,7 @@ export function nav(page) {
       <div class="wa-tools">
         ${page==='home'?'':`<a class="wa-search" aria-label="Find places" href="/#heroSearch">${icon('search')}</a>`}
         <button type="button" id="wa-saved" aria-label="Saved places">${icon('save')}<span>Saved</span><small hidden></small></button>
-        <button type="button" id="daybreak" aria-label="Dark mode" role="switch" aria-checked="true" title="Daybreak · Switch theme"><i></i><b></b></button>
+        <button type="button" id="daybreak" aria-label="Dark mode" role="switch" aria-checked="true" title="Daybreak · Switch theme"><span aria-hidden="true"><i></i><b></b></span></button>
         <button type="button" id="wa-menu" aria-expanded="false" aria-controls="guide-menu" aria-haspopup="dialog">${icon('menu')} Menu</button>
       </div>
     </div>

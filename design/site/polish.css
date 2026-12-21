@@ -45,11 +45,9 @@ body[data-wa=archive] .category-pill[aria-pressed=true] {background:var(--wa-cta
 body[data-wa=archive] .category-pill .wa-candy {filter:none}
 body[data-wa=archive] .location-btn svg {color:var(--wa-accent)}
 body[data-wa=archive] .list-shortcut {min-height:52px;border-radius:12px}
-body[data-wa=archive] .venue-quick-actions :is(a,button) {border-radius:12px;font-weight:700}
 body[data-wa=archive] .venue-row h2 {font-family:var(--wa-display);letter-spacing:-.025em}
 body[data-wa=archive] .filters-panel {overflow:visible}
 body[data-wa=archive] .venue {border-radius:16px}
-body[data-wa=archive] .venue .venue-quick-actions .wa-save {border-radius:12px}
 @media(min-width:1060px) {
  .wa-front {min-height:clamp(416px,34vw,595px)}
  body[data-page=index] #sections {padding-top:37px}

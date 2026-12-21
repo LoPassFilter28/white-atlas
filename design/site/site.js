@@ -6,6 +6,14 @@ const body = one('.wa-dialog-body')
 const menu = one('#wa-menu')
 const button = one('#wa-saved')
 const key = '407.saved.v1'
+if(root.dataset.tier!=='lean' && matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches){
+  for(const action of document.querySelectorAll('#wa-menu,#heroForm button,.wa-place-tools a,.winter-top a')){
+    action.addEventListener('pointermove',event=>{
+      const bounds=action.getBoundingClientRect()
+      action.style.setProperty('--glint',Math.round(event.clientX-bounds.left)+'px')
+    },{passive:true})
+  }
+}
 let cache, toastTimer
 let saved = new Set()
 function syncSaved(){
@@ -127,7 +135,6 @@ daybreak.addEventListener('click',()=>{
   paintSwitch()
   window.dispatchEvent(new Event('wa-theme'))
 })
-one('.export-layer [data-theme-toggle]')?.addEventListener('click',paintSwitch)
 menu.addEventListener('click',()=>setMenu(menu.getAttribute('aria-expanded')!=='true'))
 button.addEventListener('click',openList)
 document.addEventListener('keydown',e=>{

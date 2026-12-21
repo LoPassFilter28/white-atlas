@@ -2,6 +2,12 @@
 
 Run `node design/build.mjs` at the repository root, then `node design/check.mjs`. Serve `dist/` as the site root to preview. Vercel builds the same folder. Node 22 or later works without installing packages.
 
+## Archive and button checks
+
+The archive card in `archive.html` uses a media area, a two-column action grid and secondary text links. `site/listings.css` switches to a side image based on the individual card width. Shared control radii and edge highlights live in `site/base.css`.
+
+After building, open `/archive.html?district=downtown&cat=drink` at 320, 390, 1024 and 1280 pixels. On Celine Orlando, check that Save stays square, View venue and Directions share one row and the full Report a change link fits. Expand the description, save the place, switch themes, open the saved list, and verify the link. In Export, verify that copy feedback stays inside the dialog, Escape restores focus and the chat control stays behind the sheet. Check a card without Instagram as well.
+
 ## Editing a place
 
 Start with the matching record in `places.json`. For a single place, read the matching `venue/<id>.html` write-up, facts, photos, credits and JSON-LD. The source files also hold related places, district links and affiliate disclosures. Keep those editorial fields and the directory in sync. The build derives the compact typeahead index and active bookmark controls from the directory. Standalone venue pages outside the directory retain their URLs.

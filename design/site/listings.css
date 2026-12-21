@@ -45,11 +45,106 @@ body[data-wa=archive] .summary .copy-list {border:0;background:none;color:var(--
 body[data-wa=archive] .view-tab.export-tab {border-radius:11px;height:44px}
 body[data-wa=archive] .topbar-home {display:none}
 body[data-wa=archive] .footer {display:grid;grid-template-columns:1fr 2fr;gap:32px}
-body[data-wa=archive] :is(.venue-quick-actions,.venue-detail,.filters-body) :is(button,a) {border-radius:9px}
-body[data-wa=archive] .venue-history {border-radius:0}
-body[data-wa=archive] .district-cards,body[data-wa=archive] #venueList {align-items:stretch}
-body[data-wa=archive] .venue:not(.open) {display:flex;flex-direction:column}
-body[data-wa=archive] .venue:not(.open) .venue-row {flex:1}
+body[data-wa=archive] .filters-body :is(button,a) {border-radius:var(--wa-radius)}
+
+/* The export sheet uses the same active states as the list and map controls. */
+body[data-wa=archive] #exportLayer {color:var(--wa-ink)}
+body[data-wa=archive] .export-sheet {width:min(570px,100%);border-radius:var(--wa-large)}
+body[data-wa=archive] .export-head h2 {font:770 28px/1.14 var(--wa-display)}
+body[data-wa=archive] .export-head p {font-size:14px}
+body[data-wa=archive] .export-close {background:var(--wa-tint)}
+body[data-wa=archive] .export-group {min-width:0}
+body[data-wa=archive] .export-group legend {font-size:15px}
+body[data-wa=archive] :is(.export-chip span,.format-choice strong,.export-summary span,.fixed-fields,.export-hint) {font-size:13px;line-height:1.4}
+body[data-wa=archive] .export-summary {border-radius:var(--wa-radius);flex-wrap:wrap;gap:5px 12px}
+body[data-wa=archive] .export-summary span {text-align:left}
+body[data-wa=archive] #runExport {font-size:15px;box-shadow:var(--wa-edge)}
+body[data-wa=archive] :is(#runExport,.export-chip:has(input:checked),.format-choice:has(input:checked),.view-tab[aria-pressed=true]) {background:var(--wa-cta);border-color:transparent;color:#102619}
+body[data-wa=archive] #copyStatus {background:var(--wa-sheet);border:1px solid var(--wa-rule);color:var(--wa-ink);padding:12px 16px;pointer-events:none;border-radius:var(--wa-radius);font-size:14px;bottom:74px;width:max-content}
+@media(max-width:620px) {
+ body[data-wa=archive] .export-sheet {width:100%;border-radius:var(--wa-large) var(--wa-large) 0 0}
+ body[data-wa=archive] :is(.format-choice,.export-chip) {padding-inline:6px}
+ body[data-wa=archive] .export-scroll {padding:16px 16px max(20px,env(safe-area-inset-bottom))}
+}
+
+/* Cards respond to their own width. The archive has both one- and two-column lists. */
+body[data-wa=archive] :is(.district-cards,#venueList) {align-items:start}
+body[data-wa=archive] .venue {
+  container:place / inline-size;min-width:0;position:relative;
+  background:var(--wa-sheet);border:1px solid var(--wa-rule);
+  contain-intrinsic-size:auto 470px
+}
+.venue-row {--gutter:17px;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr auto auto}
+.venue-media {position:relative;min-height:clamp(142px,43cqi,212px)}
+.venue-media .venue-photo {position:absolute;inset:0;display:block;overflow:hidden;background:var(--wa-tint)}
+.venue-photo:not(.no-photo) img {display:block;width:100%;height:100%;object-fit:cover}
+body[data-wa=archive] .venue-media .venue-photo.no-photo {position:absolute}
+body[data-wa=archive] .venue-media .venue-photo.no-photo img.wa-candy {width:clamp(65px,19cqi,88px)}
+body[data-wa=archive] .venue-media .wa-save {
+  position:absolute;top:12px;right:12px;z-index:1;width:44px;height:44px;
+  background:var(--wa-sheet);border-color:var(--wa-rule);box-shadow:0 2px 8px #0002
+}
+body[data-wa=archive] .venue-media .wa-save[aria-pressed=true] {background:var(--wa-cta);color:#102619}
+.venue-body {min-width:0;padding:17px var(--gutter) 0}
+body[data-wa=archive] .venue-row h2 {font-size:clamp(22px,5cqi,26px);font-weight:760;text-wrap:pretty}
+.venue-row .venue-facts {display:flex;gap:5px 10px;margin:0 0 0 auto;width:auto;font-size:13px}
+.venue-row .price-signal {color:var(--wa-accent);letter-spacing:.04em}
+.venue-row .venue-meta-primary {display:flex;flex-wrap:wrap;gap:2px 6px;font-size:13px;line-height:1.45;margin-top:6px}
+.venue-row .venue-district {font-weight:560}
+.venue-row .venue-category:not(:empty):after {content:" ·";color:var(--wa-note);margin-left:3px}
+.venue-row .description {color:var(--wa-note);font:520 15px/1.5 var(--wa-font);margin:10px 0 0;overflow-wrap:anywhere}
+.venue-row .description:empty {display:none}
+.venue:not(.open) .description {display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.venue-row .venue-toggle {
+  display:inline-flex;align-items:center;gap:9px;min-height:44px;
+  font:720 13px/1.4 var(--wa-font);color:var(--wa-accent);border:none;padding:0 5px 0 0;background:none
+}
+.description-chevron {width:7px;height:7px;border:solid currentColor;border-width:0 1.6px 1.6px 0;rotate:45deg;margin-top:-4px}
+.venue-toggle[aria-expanded=true] .description-chevron {rotate:225deg;margin-top:4px}
+.venue-quick-actions {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;
+  margin:2px var(--gutter) 0;align-items:stretch
+}
+.venue-quick-actions a,.venue-extras :is(a,button) {
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:0;
+  font:730 14px/1.35 var(--wa-font);gap:7px;padding:9px 6px;text-align:center;text-decoration:none;
+  color:var(--wa-ink);border:1px solid var(--wa-rule);border-radius:var(--wa-radius);
+  background:var(--wa-tint);overflow-wrap:anywhere
+}
+.venue-quick-actions .quick-page {background:var(--wa-cta);border-color:transparent;color:#102619}
+.venue-quick-actions svg {width:17px;height:17px}
+.venue-quick-actions a:hover {border-color:var(--wa-accent);filter:brightness(1.06)}
+.venue-extras {display:flex;flex-wrap:wrap;align-items:center;gap:0 15px;margin:3px var(--gutter) 6px}
+.venue-extras :is(a,button) {background:none;border:0;color:var(--wa-note);font:650 13px/1.4 var(--wa-font);padding:0;gap:5px}
+.venue-extras .flag-closure {margin-left:auto}
+.venue-extras .copy-place {min-width:44px;border-radius:0}
+.venue-extras .ig-glyph {flex:none;width:15px;height:15px}
+.venue-row :is(.venue-toggle,.venue-extras a,.venue-extras button):is(:hover,:focus-visible) {color:var(--wa-accent);text-decoration:underline;text-underline-offset:4px}
+.venue-history,.venue-detail {margin:0 17px;border-top:1px solid var(--wa-rule)}
+.venue-history button {border:0;font-size:13px;line-height:1.45;padding-block:13px}
+.venue-history button span {font-size:13px}
+.venue-detail {padding:16px 0 12px;overflow-wrap:anywhere}
+.venue-detail .actions {margin-top:10px}
+.venue-detail .detail-grid {grid-template-columns:1fr;gap:16px}
+@container place (min-width:510px) {
+ .venue-row {grid-template-columns:30% minmax(0,1fr);grid-template-rows:1fr auto auto}
+ .venue-media {grid-column:1;grid-row:1/4;min-height:238px}
+ body[data-wa=archive] .venue-media .wa-save {left:12px;right:auto}
+ .venue-body,.venue-quick-actions,.venue-extras {grid-column:2}
+ .venue-quick-actions,.venue-extras {max-width:436px}
+}
+@container place (max-width:335px) {
+ .venue-row {--gutter:13px}
+ .venue-extras {column-gap:11px}
+ .venue-extras :is(a,button) {font-size:12px}
+ .venue-quick-actions {gap:7px}
+ .venue-quick-actions a {font-size:13px;gap:4px}
+}
+@container place (max-width:270px) {
+ .venue-quick-actions svg {display:none}
+ .venue-extras .ig-glyph {display:none}
+ .venue-extras {column-gap:7px}
+}
 /* Full directories reserve less room for artwork than the featured picks. */
 body[data-wa=district] #places .vcard {display:grid;grid-template-columns:104px minmax(0,1fr) 44px;grid-template-rows:auto auto 1fr auto auto;column-gap:15px;padding:17px 17px 6px;align-content:start}
 body[data-wa=district] #places .vcard .wa-list-photo {grid-column:1;grid-row:1/4;height:106px;border-radius:11px;margin:0 0 15px}

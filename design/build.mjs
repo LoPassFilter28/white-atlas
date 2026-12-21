@@ -109,7 +109,10 @@ for(const file of pages){
  if(kind==='venue') html=venue(html,id,byId.get(id))
  if(kind==='district') html=listings(html).replace(/Unknown author\s*Unknown author/g,'Unknown author')
  if(kind==='venue'||id==='edc') html=fold(html,id)
- if(kind==='archive') html=html.replace(/<button class="category-pill"[^>]+data-category-chip="(\w+)"[^>]*>/g,(all,k)=>all+candy(({eat:'utensils',drink:'moon',do:'tickets',shop:'shopping-bag',stay:'bed',coffee:'coffee'})[k],26)).replace('<span class="venue-quick-actions">',()=>'<span class="venue-quick-actions">'+save('${esc(p.id)}',true))
+ if(kind==='archive') html=html.replace(/<button class="category-pill"[^>]+data-category-chip="(\w+)"[^>]*>/g,(all,k)=>all+candy(({eat:'utensils',drink:'moon',do:'tickets',shop:'shopping-bag',stay:'bed',coffee:'coffee'})[k],26))
+   .replace('<div class="venue-media">',()=>'<div class="venue-media">'+save('${esc(p.id)}'))
+   .replace('>View venue</a>',()=>'>View venue '+icon('next')+'</a>')
+   .replace('>Directions</a>',()=>'>Directions '+icon('up')+'</a>')
  const page=kind==='home'?'home':kind==='archive'||kind==='venue'?1:kind==='district'?2:['essay','story'].includes(kind)||id==='stories'?0:id==='events'?3:-1
  const styles=['navigation','polish','reading']
  if(kind==='archive'||kind==='district')styles.push('listings')

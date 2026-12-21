@@ -113,8 +113,8 @@ body.flashbacks-page .flashbacks-head{border-top:1px solid var(--line)}
 .history-note{margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:.78rem;line-height:1.5;font-style:italic}
 .history-source{margin:9px 0 0;font-size:.72rem}
 .history-source a{min-height:44px;display:inline-flex;align-items:center;color:var(--accent-ink);font-weight:800;text-underline-offset:3px}
-.venue-history{margin:-8px 58px 15px}
-.venue-history button{width:100%;min-height:44px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:9px 0;border:0;border-top:1px dashed var(--line);background:transparent;color:var(--ink);text-align:left;font-size:.72rem}
+
+.venue-history button{width:100%;min-height:44px;display:flex;align-items:center;gap:4px 8px;flex-wrap:wrap;padding:0;border:0;background:transparent;color:var(--ink);text-align:left}
 .venue-history button+button{margin-top:8px}
 .venue-history button strong{color:var(--accent-ink)}
 .venue-history button span{margin-left:auto;color:var(--accent-ink);font-size:.72rem;font-weight:800;white-space:nowrap}
@@ -244,9 +244,9 @@ select:disabled{opacity:.52;cursor:not-allowed}
 .export-trigger{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 15px;border:0;border-radius:4px;background:var(--accent);color:var(--on-accent);font-size:.78rem;font-weight:800;white-space:nowrap}
 .export-trigger:hover,.export-trigger:focus-visible{background:var(--accent-ink);outline:3px solid var(--focus);outline-offset:2px}
 body.export-open{overflow:hidden}
-.export-layer{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:24px}
-.export-layer[hidden]{display:none}
-.export-backdrop{position:absolute;inset:0;border:0;background:rgba(10,16,12,.68);cursor:default}
+.export-layer{position:fixed;inset:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;place-items:center;padding:24px;border:0;background:none}
+.export-layer[open]{display:grid}
+.export-layer::backdrop{background:rgba(4,16,10,.72)}
 .export-sheet{position:relative;width:min(720px,100%);max-height:min(88vh,860px);display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);box-shadow:0 26px 90px rgba(0,0,0,.44);animation:sheet-in var(--dur-sheet) var(--ease-ui)}
 .export-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;padding:21px 22px 17px;border-bottom:1px solid var(--line);background:var(--surface)}
 .export-head h2{margin:0;color:var(--headline);font-size:1.63rem;line-height:1.05;letter-spacing:-.035em}
@@ -256,7 +256,7 @@ body.export-open{overflow:hidden}
 .export-group{margin:0 0 18px;padding:0;border:0}
 .export-group legend{margin:0 0 9px;color:var(--headline);font-size:.78rem;font-weight:800}
 .scope-chips{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
-.export-chip,.format-choice{position:relative;display:flex;align-items:center;justify-content:center;min-height:48px;padding:9px 10px;border:1px solid var(--line);border-radius:5px;background:var(--bg);color:var(--ink);text-align:center;cursor:pointer}
+.export-chip,.format-choice{position:relative;display:flex;align-items:center;justify-content:center;min-height:48px;padding:9px 10px;border:1px solid var(--line);border-radius:var(--wa-radius);background:var(--bg);color:var(--ink);text-align:center;cursor:pointer}
 .export-chip input,.format-choice input{position:absolute;opacity:0;pointer-events:none}
 .export-chip span,.format-choice strong{font-size:.72rem;font-weight:800;line-height:1.2}
 .export-chip:has(input:checked),.format-choice:has(input:checked){border-color:var(--accent);background:var(--accent);color:var(--on-accent)}
@@ -272,7 +272,7 @@ body.export-open{overflow:hidden}
 .export-action:disabled{cursor:not-allowed;opacity:.42}
 .export-action:focus-visible,.export-close:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .export-hint{margin:9px 0 0;color:var(--muted);font-size:.72rem;line-height:1.45;text-align:center}
-.venue-list{border-top:1px solid var(--ink);scroll-margin-top:72px}
+.venue-list{scroll-margin-top:72px}
 /* Skeleton loading rows, sized to the measured loaded venue rows (see
    white-atlas-build/skeleton-audit/): same grid columns, padding, border and
    modal row height as a collapsed .venue row in Places mode. */
@@ -298,36 +298,21 @@ body.export-open{overflow:hidden}
 .district-heading{margin:0;padding:1.8rem 0 .9rem;font-size:1.06rem;font-weight:800;letter-spacing:.01em;display:flex;align-items:baseline;gap:.6rem}
 .district-heading-count{font-size:.78rem;font-weight:700;color:var(--muted)}
 .district-group:first-of-type .district-heading{padding-top:.6rem}
-.venue.open{background:color-mix(in srgb,var(--soft) 70%,transparent)}
+
 .venue-list.nearest-reveal .venue{animation:nearest-row-in .34s cubic-bezier(.2,.72,.25,1) both;animation-delay:calc(var(--nearest-order,0) * 14ms)}
-.venue-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:stretch}
-.venue-toggle{width:100%;border:0;background:transparent;color:inherit;text-align:left;padding:22px 2px;display:grid;grid-template-columns:42px minmax(0,1fr);gap:14px;align-items:start;transition:background var(--dur-ui) ease}
-.venue-toggle:active{background:color-mix(in srgb,var(--soft) 74%,transparent)}
-.venue-quick-actions{align-self:center;display:grid;gap:7px;margin:10px 2px 10px 14px}
-.quick-directions,.copy-place,.flag-closure,.quick-page,.quick-ig{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 11px;border:1px solid var(--line);border-radius:4px;background:var(--surface);color:var(--accent-ink);font-size:.72rem;font-weight:800;text-decoration:none;white-space:nowrap}
-.copy-place{border-color:var(--line);color:var(--ink)}
-.flag-closure{border-color:var(--line);color:var(--muted);font-size:.72rem}
-.quick-directions:hover,.quick-directions:focus-visible,.copy-place:hover,.copy-place:focus-visible,.flag-closure:hover,.flag-closure:focus-visible,.quick-page:hover,.quick-page:focus-visible,.quick-ig:hover,.quick-ig:focus-visible{background:var(--accent);border-color:var(--accent);color:var(--on-accent);outline:0}
-.index{font-variant-numeric:tabular-nums;color:var(--muted);font-size:.72rem;padding-top:5px}
-.venue-toggle>span:last-child,.venue-title{min-width:0;max-width:100%}
 .venue-title{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .venue h2{min-width:0;max-width:100%;overflow-wrap:anywhere;word-break:normal;font-size:clamp(1.12rem,3vw,1.42rem);letter-spacing:-.025em;line-height:1.12;margin:0;font-weight:800}
 .venue-meta-primary{display:grid;gap:2px;width:100%;min-width:0;margin-top:7px;color:var(--muted);font-size:.78rem;line-height:1.32}
 .venue-category,.venue-district{display:block;max-width:100%;min-width:0;overflow-wrap:anywhere;word-break:normal}
 .venue-category{color:var(--ink);font-weight:700}
 .venue-district{color:var(--muted);font-weight:700}
-.venue-facts{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;width:100%;min-width:0;margin-top:8px;font-size:.78rem;line-height:1.35}
+.venue-facts{display:flex;flex-wrap:wrap;align-items:baseline;min-width:0}
 .price-signal{color:var(--ink);font-weight:800;white-space:nowrap}
 .distance{max-width:100%;min-width:0;color:var(--accent-ink);font-weight:800;overflow-wrap:anywhere}
-.description{display:block;max-height:2.7em;overflow:hidden;margin-top:9px;font-size:.88rem;line-height:1.35;max-width:680px;transition:max-height .34s ease}
-.description-affordance{display:inline-flex;align-items:center;gap:5px;margin-top:7px;color:var(--accent-ink);font-size:.72rem;font-weight:800}
-.description-chevron{display:inline-block;font-size:.88rem;line-height:1;transition:transform .2s ease}
-.venue.open .description{max-height:30em}
-.venue.open .description-chevron{transform:rotate(180deg)}
 .tag{display:inline-flex;align-items:center;min-height:20px;padding:2px 6px;border-radius:3px;background:var(--badge);color:var(--ink);font-size:.72rem;font-weight:800;letter-spacing:.025em;text-transform:uppercase}
 .tag.star{background:var(--accent);color:var(--on-accent)}
 .tag.bib{background:var(--accent);color:var(--on-accent)}
-.venue-detail{display:none;padding:0 2px 24px 58px}
+.venue-detail{display:none}
 .venue.open .venue-detail{display:block}
 .detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px 28px;padding-top:4px}
 .detail-block h3{font-size:.72rem;text-transform:uppercase;letter-spacing:.09em;margin:0 0 6px;color:var(--muted)}
@@ -351,7 +336,7 @@ body.export-open{overflow:hidden}
 .footer a{font-weight:800;text-underline-offset:3px}
 .flashbacks-pagebar-actions,.export-head-actions{display:flex;align-items:center;justify-content:flex-end;gap:10px}
 .export-head-actions{flex:0 0 auto}
-html[data-theme="dark"] .list-shortcut[aria-pressed="true"],html[data-theme="dark"] .category-pill[aria-pressed="true"],html[data-theme="dark"] .category-option[aria-pressed="true"],html[data-theme="dark"] .location-btn,html[data-theme="dark"] .view-tab[aria-pressed="true"],html[data-theme="dark"] .copy-list:hover,html[data-theme="dark"] .copy-list:focus-visible,html[data-theme="dark"] .export-trigger,html[data-theme="dark"] .tag.star,html[data-theme="dark"] .tag.bib,html[data-theme="dark"] .quick-directions:hover,html[data-theme="dark"] .quick-directions:focus-visible,html[data-theme="dark"] .copy-place:hover,html[data-theme="dark"] .copy-place:focus-visible,html[data-theme="dark"] .flag-closure:hover,html[data-theme="dark"] .flag-closure:focus-visible,html[data-theme="dark"] .export-chip:has(input:checked),html[data-theme="dark"] .format-choice:has(input:checked),html[data-theme="dark"] .export-action{color:var(--on-accent)}
+html[data-theme="dark"] .list-shortcut[aria-pressed="true"],html[data-theme="dark"] .category-pill[aria-pressed="true"],html[data-theme="dark"] .category-option[aria-pressed="true"],html[data-theme="dark"] .location-btn,html[data-theme="dark"] .view-tab[aria-pressed="true"],html[data-theme="dark"] .copy-list:hover,html[data-theme="dark"] .copy-list:focus-visible,html[data-theme="dark"] .export-trigger,html[data-theme="dark"] .tag.star,html[data-theme="dark"] .tag.bib,html[data-theme="dark"] .export-chip:has(input:checked),html[data-theme="dark"] .format-choice:has(input:checked),html[data-theme="dark"] .export-action{color:var(--on-accent)}
 html[data-theme="dark"] .list-shortcut[aria-pressed="true"] span,html[data-theme="dark"] .location-btn svg,html[data-theme="dark"] .location-btn .nearest-detail{color:var(--on-accent)}
 html[data-theme="dark"] .nearest-action{background:#17130b;color:#c9a55c}
 html[data-theme="dark"] .location-btn{--nearest-ping:#c9a55c}
@@ -364,7 +349,7 @@ html[data-theme="dark"] .legend-dot{background:var(--accent)}
 html[data-theme="dark"] .zoom-stack button{border-color:#33503c;background:rgba(8,20,12,.94)}
 html[data-theme="dark"] .zoom-stack button:active{background:var(--accent);color:var(--on-accent)}
 html[data-theme="dark"] .map-selection{box-shadow:0 10px 36px rgba(0,0,0,.58)}
-html[data-theme="dark"] .export-backdrop{background:rgba(4,10,7,.82)}
+html[data-theme="dark"] .export-layer::backdrop{background:rgba(4,10,7,.82)}
 html[data-theme="dark"] .history-tier-title{border-color:var(--line);background:#1a2f21;color:var(--accent-ink)}
 html[data-theme="dark"] .copy-status{background:var(--accent);color:var(--on-accent)}
 html[data-theme="dark"] option{background:var(--surface);color:var(--ink)}
@@ -372,10 +357,6 @@ html[data-theme="dark"] .export-sheet{box-shadow:0 26px 90px rgba(0,0,0,.72)}
 html[data-theme="dark"] .finder{background:color-mix(in srgb,var(--bg) 96%,transparent)}
 html[data-theme="dark"] .flashbacks{border-top-color:var(--headline)}
 @media(max-width:620px){.app{padding-bottom:116px}
-.venue-row{grid-template-columns:minmax(0,1fr) 70px}
-.venue-quick-actions{width:68px;margin:9px 0 9px 6px}
-.quick-directions,.copy-place,.flag-closure,.quick-page,.quick-ig{width:68px;min-height:38px;padding:6px 4px;font-size:.72rem}
-.quick-directions::after{content:' ↗'}
 .data-out{align-items:flex-start}
 .data-out-note{max-width:48%}
 .copy-list{white-space:normal;text-align:center}
@@ -388,8 +369,6 @@ html[data-theme="dark"] .flashbacks{border-top-color:var(--headline)}
 .map-head p{max-width:48%}
 .map-frame{height:min(62vh,480px);min-height:350px}
 .map-note{flex-direction:column;gap:4px}
-.venue-toggle{grid-template-columns:32px minmax(0,1fr);gap:9px;padding:19px 0}
-.venue-detail{padding-left:41px}
 .detail-grid{grid-template-columns:1fr;gap:16px}
 .detail-block.wide{grid-column:auto}
 .summary{padding-top:22px}
@@ -406,7 +385,7 @@ html[data-theme="dark"] .flashbacks{border-top-color:var(--headline)}
 .history-list li:nth-child(n){border-right:0}
 .history-card summary{min-height:50px;padding:12px 15px}
 .history-body{padding:16px 17px 19px}
-.venue-history{margin:-6px 41px 14px}
+
 .venue-history button span{width:100%;margin-left:0}}
 @media(max-width:620px){.data-out{display:block}
 .data-out-note{max-width:none;margin-bottom:9px}
@@ -463,11 +442,7 @@ body{background:#fff;color:#1d2a20;font-family:"Manrope",ui-sans-serif,sans-seri
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
 @media(min-width:1024px){:root{--max:1200px}
 .district-card{min-height:168px}
-.venue-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:34px}
-.venue-list[hidden]{display:none}
 .venue-list .venue{min-width:0}
-.venue-quick-actions .copy-place,.venue-quick-actions .flag-closure{display:none}
-.venue-quick-actions{align-self:start;margin-top:14px}
 .district-name,.pick-card-name,.category-option,.list-shortcut,.nearest-title,.nearest-detail{overflow-wrap:anywhere;word-break:normal}
 .district-card>*,.pick-card>*,.nearest-copy,.summary>*{min-width:0;max-width:100%}}
 @media(min-width:1500px){:root{--max:1340px}}
@@ -476,10 +451,8 @@ body{background:#fff;color:#1d2a20;font-family:"Manrope",ui-sans-serif,sans-seri
 .map-tool{padding-block:8px}
 .zoom-stack button{width:44px;height:44px}
 .selection-close{width:44px;height:44px}
-.quick-directions,.copy-place,.flag-closure,.category-option{min-height:44px}
 .summary,.data-out,.footer,.map-head,.map-note{min-width:0}
 .summary>*,.data-out>*,.footer>*,.map-head>*,.map-note>*{min-width:0;overflow-wrap:anywhere}
-.venue-row,.venue-toggle,.venue-toggle>span,.venue-quick-actions,.detail-grid,.detail-block{min-width:0}
 .pick-card-name,.pick-card-meta,.nearest-detail,.history-title,.detail-block p,.footer span,.footer a{overflow-wrap:anywhere}
 .footer-legal{display:flex;gap:18px;align-items:baseline;flex-wrap:wrap}
 .footer-details{margin:0}
@@ -495,11 +468,7 @@ body{background:#fff;color:#1d2a20;font-family:"Manrope",ui-sans-serif,sans-seri
 .district-story{top:8px;right:8px;min-width:58px;padding-inline:10px}
 .pick-card{min-height:132px;padding:13px 12px}
 .pick-card-name{font-size:.88rem}
-.venue-row{grid-template-columns:minmax(0,1fr) 76px}
-.venue-quick-actions{width:74px}
-.quick-directions,.copy-place,.flag-closure,.quick-page,.quick-ig{width:74px;padding-inline:6px}
 .venue h2{font-size:1.06rem}
-.venue-title{display:block}
 .tag{margin-top:6px;margin-right:4px}
 .map-selection{right:12px;padding-right:50px}
 .map-head,.summary{align-items:flex-start}
@@ -593,24 +562,15 @@ html:not([data-theme="dark"]) .upd-tag{color:#7c520c;background:rgba(124,82,12,.
 /* cardsys: finder cards (2026-10-23 overhaul) */
 .photo-band{height:132px !important}
 .venue{border:1px solid var(--line);border-radius:14px;background:var(--surface);overflow:hidden;margin:0 0 14px;contain-intrinsic-size:auto 280px}
-.venue-row{display:grid;grid-template-columns:186px minmax(0,1fr);grid-template-areas:"photo toggle" "photo actions";align-items:stretch}
-.venue-photo{grid-area:photo;position:relative;display:block;background:linear-gradient(150deg,#1e3c41,#0c232b 60%,#06181d);min-height:172px}
-.venue-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.venue-plate{position:absolute;left:12px;bottom:10px;font-family:Urbanist,system-ui,sans-serif;font-weight:800;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(240,232,213,.78)}
-.venue-toggle{grid-area:toggle;padding:16px 18px 4px}
-.venue-quick-actions{grid-area:actions;display:flex;flex-wrap:wrap;gap:7px;margin:6px 18px 15px;align-self:auto}
-@media (min-width:1150px){
-  #venueList,.district-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+@media (min-width:1024px){
+  #venueList:not([hidden]),.district-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
   #venueList>:not(.venue),.district-cards>:not(.venue){grid-column:1/-1}
   .venue{margin:0}
 }
-@media (max-width:759px){
-  .venue-row{grid-template-columns:1fr;grid-template-areas:"photo" "toggle" "actions"}
-  .venue-photo{min-height:150px}
-}
+
 </style></head>
 <body><a class="skip-link" href="#venueList">Skip to places</a>
-  <a class="skip-link" href="#venueList">Skip to venue list</a>
+
   <main class="app">
     <header class="topbar">
       <a class="topbar-home" href="/" aria-label="Back to 407 FYI home">&larr;&nbsp;<span>407 FYI</span></a>
@@ -619,7 +579,7 @@ html:not([data-theme="dark"]) .upd-tag{color:#7c520c;background:rgba(124,82,12,.
         <button class="view-tab" id="listView" type="button" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"></path><circle cx="3" cy="6" r="1"></circle><circle cx="3" cy="12" r="1"></circle><circle cx="3" cy="18" r="1"></circle></svg><span>List</span></button>
         <button class="view-tab" id="mapView" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m3 6 5-3 8 3 5-3v15l-5 3-8-3-5 3zM8 3v15M16 6v15"></path></svg><span>Map</span></button>
       </div>
-      <button class="view-tab export-tab" id="exportTab" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M5 21h14"></path></svg><span>Export</span></button>
+      <button class="view-tab export-tab" id="exportTab" aria-haspopup="dialog" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M5 21h14"></path></svg><span>Export</span></button>
       <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch theme"><span class="theme-toggle-text">🌙 Dark</span></button>
     </header>
     <figure class="photo-band" style="height:190px;"><img src="assets/hero-archive.webp" alt="Downtown Orlando high-rises seen across Lake Eola" width="1440" height="1080" decoding="async" /><figcaption>Downtown Orlando from Lake Eola. <span class="hero-credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:High-rises_in_Orlando,_Florida_from_Lake_Eola_(May_2023).jpg" target="_blank" rel="noopener">&ldquo;High-rises in Orlando, Florida from Lake Eola (May 2023)&rdquo;</a> by Benoît Prieur, <a href="https://creativecommons.org/publicdomain/zero/1.0" target="_blank" rel="noopener">CC0</a>, via Wikimedia Commons.</span></figcaption></figure>
@@ -759,12 +719,11 @@ html:not([data-theme="dark"]) .upd-tag{color:#7c520c;background:rgba(124,82,12,.
     <div class="empty" id="empty" hidden><h2>No exact match.</h2><p>Try a neighborhood, cuisine, landmark type, or broader filter.</p><div id="didYouMean"></div><button id="resetFilters" class="reset-btn" type="button">Reset search &amp; filters</button></div>
     <div class="cred-strip"><strong><span id="credCount"></span> places</strong> · Checked October 2026 · Corrections: <a href="mailto:mail@407.fyi">mail@407.fyi</a></div><footer class="footer"><div class="foot-col"><h3>Explore</h3><ul><li><a href="/#districts">Neighborhoods</a></li><li><a href="/stories.html">Stories</a></li><li><a href="/archive.html?flashbacks=1">Flashbacks</a></li></ul></div><div class="foot-col foot-main"><span><strong>407 FYI</strong> · Details can change. Confirm before you go.</span><a href="mailto:mail@407.fyi?subject=407%20FYI%20%E2%80%94%20venue%20correction&amp;body=Venue%20name%3A%0AWhat%20changed%3A%0ASource%20or%20details%3A">Flag a closure / suggest an edit</a><a href="https://www.instagram.com/407.fyi" target="_blank" rel="noopener">Instagram · @407.fyi</a><span class="aff-disclosure">407 FYI is free and reader supported. Some ticket, hotel, and dining links are affiliate or referral links. If you book or buy through one, we may earn a commission or a dining credit at no extra cost to you. </span><nav class="footer-legal"><a href="mailto:mail@407.fyi?subject=407%20FYI%20contact">Contact</a><a href="/privacy.html">Privacy Policy</a></nav></div></footer>
   </main>
-  <div class="export-layer" id="exportLayer" hidden>
-    <button class="export-backdrop" id="exportBackdrop" type="button" aria-label="Close Export Center"></button>
-    <section class="export-sheet" id="exportDialog" role="dialog" aria-modal="true" aria-labelledby="exportTitle" aria-describedby="exportIntro">
+  <dialog class="export-layer" id="exportLayer" aria-labelledby="exportTitle" aria-describedby="exportIntro">
+    <section class="export-sheet" id="exportDialog">
       <header class="export-head">
-        <div><h2 id="exportTitle">Export</h2><p id="exportIntro">Choose what to take and how to use it.</p></div>
-        <div class="export-head-actions"><button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch theme"><span class="theme-toggle-text">🌙 Dark</span></button><button class="export-close" id="closeExport" type="button" aria-label="Close Export Center">×</button></div>
+        <div><h2 id="exportTitle">Export</h2><p id="exportIntro">Choose places and a format for your list.</p></div>
+        <div class="export-head-actions"><button class="export-close" autofocus id="closeExport" type="button" aria-label="Close export">×</button></div>
       </header>
       <div class="export-scroll">
         <fieldset class="export-group">
@@ -778,17 +737,17 @@ html:not([data-theme="dark"]) .upd-tag{color:#7c520c;background:rgba(124,82,12,.
         <fieldset class="export-group">
           <legend>Format</legend>
           <div class="format-grid">
-            <label class="format-choice"><input type="radio" name="exportFormat" value="markdown" aria-label="Markdown for AI" checked><strong>Markdown for AI</strong></label>
+            <label class="format-choice"><input type="radio" name="exportFormat" value="markdown" aria-label="Markdown" checked><strong>Markdown</strong></label>
             <label class="format-choice"><input type="radio" name="exportFormat" value="pdf" aria-label="PDF via print layout"><strong>PDF via print layout</strong></label>
           </div>
         </fieldset>
         <p class="fixed-fields"><strong>Includes:</strong> name, district, price band, description, why go, and address.</p>
         <div class="export-summary" aria-live="polite"><strong id="exportCount">0 venues</strong><span id="exportScopeSummary">Current view · Markdown</span></div>
         <button class="export-action" id="runExport" type="button">Export</button>
-        <p class="export-hint" id="exportHint">Markdown is copied so you can paste it into any AI chat.</p>
+        <p class="export-hint" id="exportHint" role="status">Markdown is copied so you can paste it into any AI chat.</p>
       </div>
     </section>
-  </div>
+  </dialog>
   <p class="copy-status" id="copyStatus" role="status" aria-live="polite" hidden></p>
   <section class="print-sheet" id="printSheet" aria-hidden="true"></section>
 
@@ -854,7 +813,7 @@ html:not([data-theme="dark"]) .upd-tag{color:#7c520c;background:rgba(124,82,12,.
   const state={query:'',zone:'all',category:'all',occasion:'all',daypart:'all',price:'all',collection:'all',district:'all',sort:'guide',open:null,position:null,refLabel:null,watchId:null,view:'list',localGuide:null};
   const DEFAULT_EXPORT_FIELDS=['district','priceBand','description','whyGo','address'];
   const EXPORT_FIELD_LABELS={district:'District',priceBand:'Price band',description:'Description',whyGo:'Why go',address:'Address'};
-  const exportState={scope:'current',format:'markdown',pdfApplied:false,lastFocus:null,navPressed:null};
+  const exportState={scope:'current',format:'markdown',pdfApplied:false,navPressed:null};
   let map=null,mapReady=false,mapLoading=false,mapFailed=false,mapStartupTimer=null,searchFitTimer=null,nearestArrivalTimer=null,nearestRevealTimer=null,copyStatusTimer=null;
   const $=s=>document.querySelector(s);function debounce(fn,ms){let t=0;return function(...a){clearTimeout(t);t=setTimeout(()=>fn.apply(this,a),ms);};}
   let analyticsRoute='';
@@ -1202,7 +1161,7 @@ html:not([data-theme="dark"]) .upd-tag{color:#7c520c;background:rgba(124,82,12,.
   let flashbacksReturnY=0;
   function openFlashbacks(historyKey=''){
     if(!document.body.classList.contains('flashbacks-page'))flashbacksReturnY=window.scrollY;
-    if(!$('#exportLayer').hidden)closeExportCenter();
+    if($('#exportLayer').open)closeExportCenter();
     setViewMode('list');document.body.classList.add('flashbacks-page');capturePageView('guide:flashbacks');
     document.querySelectorAll('.view-tab').forEach(tab=>tab.setAttribute('aria-pressed','false'));
     const target=historyKey?document.querySelector(`#history-${CSS.escape(historyKey)}`):null;
@@ -1232,15 +1191,36 @@ function detail(p){
     const whyGo=p.whyGo||p.why_go||'',description=publicDescription(p);
     const normalizeCopy=value=>String(value||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
     const uniqueWhyGo=whyGo&&normalizeCopy(whyGo)!==normalizeCopy(description)?`<div class="detail-block wide"><h3>Why go</h3><p>${esc(whyGo)}</p></div>`:'';
-    return `<div class="detail-grid"><div class="detail-block"><h3>Address</h3><p>${esc(p.address||p.district)}</p></div>${uniqueWhyGo}${faqs?`<div class="detail-block wide"><h3>Visitor FAQs</h3>${faqs}</div>`:''}</div><div class="actions"><a class="action" href="${directionsUrl(p)}" target="_blank" rel="noopener">Directions ↗</a><a class="action" href="${mapUrl(p)}" target="_blank" rel="noopener">Place details ↗</a>${p.source_url?`<a class="action" href="${esc(p.source_url)}" target="_blank" rel="noopener">Official site ↗</a>`:''}${hotelButton(p)}${inkindButton(p)}</div>`;
+    return `<div class="detail-grid"><div class="detail-block"><h3>Address</h3><p>${esc(p.address||p.district)}</p></div>${uniqueWhyGo}${faqs?`<div class="detail-block wide"><h3>Visitor FAQs</h3>${faqs}</div>`:''}</div><div class="actions"><a class="action" href="${mapUrl(p)}" target="_blank" rel="noopener">Place details ↗</a>${p.source_url?`<a class="action" href="${esc(p.source_url)}" target="_blank" rel="noopener">Official site ↗</a>`:''}${hotelButton(p)}${inkindButton(p)}</div>`;
   }
-  function card(p,i){
+  function card(p){
     const isOpen=state.open===p.id;
     const away=distanceText(p);
     const shownPrice=displayPrice(p);
-    const facts=`<span class="venue-facts">${shownPrice?`<span class="price-signal" aria-label="Price range ${esc(shownPrice)}">${esc(shownPrice)}</span>`:''}${away?`<span class="distance">${esc(away)}</span>`:''}</span>`;
+    const facts=shownPrice||away?`<span class="venue-facts">${shownPrice?`<span class="price-signal" aria-label="Price range ${esc(shownPrice)}">${esc(shownPrice)}</span>`:''}${away?`<span class="distance">${esc(away)}</span>`:''}</span>`:'';
     const primaryMeta=`<span class="venue-meta-primary"><span class="venue-category">${esc(p.category)}</span><span class="venue-district">${esc(specificArea(p))}</span></span>`;
-    return `<article class="venue${isOpen?' open':''}" data-id="${esc(p.id)}"><div class="venue-row">${p.photo?`<a class="venue-photo" href="/venue/${esc(p.id)}.html" tabindex="-1" aria-hidden="true"><img src="${esc(p.photoUrl||'/assets/venue-'+p.id+'.webp')}" alt="" loading="lazy"></a>`:`<a class="venue-photo no-photo" href="/venue/${esc(p.id)}.html" tabindex="-1" aria-hidden="true"><span class="venue-plate">${esc(p.district||'')}</span></a>`}<button class="venue-toggle" aria-expanded="${isOpen}" data-toggle="${esc(p.id)}"><span class="index">${String(i+1).padStart(3,'0')}</span><span><span class="venue-title"><h2>${esc(p.name)}</h2>${badges(p)}</span>${primaryMeta}${facts}<span class="description">${esc(publicDescription(p))}</span><span class="description-affordance">${isOpen?'Less':'More'} <span class="description-chevron" aria-hidden="true">⌄</span></span></span></button><span class="venue-quick-actions"><a class="quick-directions" href="${directionsUrl(p)}" target="_blank" rel="noopener" aria-label="Directions to ${esc(p.name)}">Directions</a><a class="quick-page" href="/venue/${esc(p.id)}.html" aria-label="Venue page for ${esc(p.name)}">Venue page</a>${p.instagram?`<a class="quick-ig" href="${esc(p.instagram)}" target="_blank" rel="noopener" aria-label="${esc(p.name)} on Instagram"><svg class="ig-glyph" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg> Instagram</a>`:``}<button class="copy-place" type="button" data-copy-place="${esc(p.id)}" aria-label="Copy ${esc(p.name)}">Copy</button><a class="flag-closure" href="${closureUrl(p)}" aria-label="Report a change for ${esc(p.name)}">Report a change</a></span></div>${historyTease(p)}<div class="venue-detail">${isOpen?detail(p):''}</div></article>`;
+    return `<article class="venue${isOpen?' open':''}" data-id="${esc(p.id)}">
+      <div class="venue-row">
+        <div class="venue-media">${p.photo?`<a class="venue-photo" href="/venue/${esc(p.id)}.html" tabindex="-1" aria-hidden="true"><img src="${esc(p.photoUrl||'/assets/venue-'+p.id+'.webp')}" alt="" loading="lazy"></a>`:`<a class="venue-photo no-photo" href="/venue/${esc(p.id)}.html" tabindex="-1" aria-hidden="true"><span class="venue-plate">${esc(p.district||'')}</span></a>`}</div>
+        <div class="venue-body">
+          <div class="venue-title"><h2>${esc(p.name)}</h2>${badges(p)}${facts}</div>
+          ${primaryMeta}
+          <p class="description" id="summary-${esc(p.id)}">${esc(publicDescription(p))}</p>
+          <button type="button" class="venue-toggle" data-toggle="${esc(p.id)}" aria-expanded="${isOpen}" aria-controls="summary-${esc(p.id)} details-${esc(p.id)}" aria-label="${isOpen?'Hide':'Show'} details for ${esc(p.name)}">${isOpen?'Hide details':'Show details'}<span class="description-chevron" aria-hidden="true"></span></button>
+        </div>
+        <div class="venue-quick-actions">
+          <a class="quick-page" href="/venue/${esc(p.id)}.html" aria-label="View venue for ${esc(p.name)}">View venue</a>
+          <a class="quick-directions" href="${directionsUrl(p)}" target="_blank" rel="noopener" aria-label="Directions to ${esc(p.name)}">Directions</a>
+        </div>
+        <div class="venue-extras">
+          ${p.instagram?`<a class="quick-ig" href="${esc(p.instagram)}" target="_blank" rel="noopener" aria-label="${esc(p.name)} on Instagram"><svg class="ig-glyph" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg> Instagram</a>`:``}
+          <button class="copy-place" type="button" data-copy-place="${esc(p.id)}" aria-label="Copy ${esc(p.name)}">Copy</button>
+          <a class="flag-closure" href="${closureUrl(p)}" aria-label="Report a change for ${esc(p.name)}">Report a change</a>
+        </div>
+      </div>
+      <div class="venue-detail" id="details-${esc(p.id)}">${isOpen?detail(p):''}</div>
+      ${historyTease(p)}
+    </article>`;
   }
   function districtMatches(p,key){if(key==='all')return true;const k=districtKeyOf(p);return k===key;}
 function filtered(){
@@ -1298,6 +1278,10 @@ function filtered(){
   }
   function listMarkdown(list,fields=DEFAULT_EXPORT_FIELDS,scopeLabel){return `${exportHeader(scopeLabel)}\n\n${list.length?list.map(p=>venueMarkdown(p,fields)).join('\n\n---\n\n'):'_No venues selected._'}`}
   function showCopyStatus(message){
+    if($('#exportLayer').open){
+      $('#exportHint').textContent=message
+      return
+    }
     const status=$('#copyStatus');clearTimeout(copyStatusTimer);status.textContent=message;status.hidden=false;
     copyStatusTimer=setTimeout(()=>{status.hidden=true},2600);
   }
@@ -1308,7 +1292,7 @@ function filtered(){
     }catch(error){
       const field=document.createElement('textarea');field.value=text;field.setAttribute('readonly','');field.style.cssText='position:fixed;left:-9999px;top:0';document.body.appendChild(field);field.select();
       let copied=false;try{copied=document.execCommand('copy')}catch(copyError){}field.remove();
-      showCopyStatus(copied?successMessage:'Copy is blocked here. Try Download instead.');return copied;
+      showCopyStatus(copied?successMessage:'Copying is blocked. Allow clipboard access and try again.');return copied;
     }
   }
   function renderPrintSheet(list,fields=DEFAULT_EXPORT_FIELDS,scope){
@@ -1324,15 +1308,27 @@ function filtered(){
     $('#exportCount').textContent=`${list.length} ${list.length===1?'venue':'venues'}`;
     $('#exportScopeSummary').textContent=`${exportScopeLabel()} · ${formatLabel}`;
     $('#runExport').disabled=!list.length;
-    $('#exportHint').textContent=exportState.format==='pdf'?'Prepares the clean print layout. Then use your browser menu: Print → Save as PDF.':'Copies clean Markdown so you can paste it into any AI chat.';
+    $('#runExport').textContent=exportState.format==='pdf'?'Prepare print layout':'Copy Markdown';
+    $('#exportHint').textContent=exportState.format==='pdf'?'Choose Print in your browser, then Save as PDF.':'Paste your list into a document or an AI chat.';
   }
   function openExportCenter(){
     if(state.collection==='picks')exportState.scope='picks';
     const scopeInput=document.querySelector(`[name="exportScope"][value="${exportState.scope}"]`);if(scopeInput)scopeInput.checked=true;
-    exportState.lastFocus=document.activeElement;exportState.navPressed=Array.from(document.querySelectorAll('.view-tab')).map(tab=>tab.getAttribute('aria-pressed'));document.querySelectorAll('.view-tab').forEach(tab=>tab.setAttribute('aria-pressed',String(tab.id==='exportTab')));const layer=$('#exportLayer');layer.hidden=false;document.body.classList.add('export-open');capturePageView('guide:export');renderExportPreview();requestAnimationFrame(()=>$('#closeExport').focus());
+    exportState.navPressed=Array.from(document.querySelectorAll('.view-tab')).map(tab=>tab.getAttribute('aria-pressed'));
+    document.querySelectorAll('.view-tab').forEach(tab=>tab.setAttribute('aria-pressed',String(tab.id==='exportTab')));
+    document.body.classList.add('export-open');
+    capturePageView('guide:export');
+    renderExportPreview();
+    $('#exportLayer').showModal();
   }
   function closeExportCenter(){
-    $('#exportLayer').hidden=true;document.body.classList.remove('export-open');if(exportState.navPressed){document.querySelectorAll('.view-tab').forEach((tab,index)=>tab.setAttribute('aria-pressed',exportState.navPressed[index]||'false'));exportState.navPressed=null}capturePageView(`guide:${state.view}`);if(exportState.lastFocus&&document.contains(exportState.lastFocus))exportState.lastFocus.focus();
+    $('#exportLayer').close();
+    document.body.classList.remove('export-open');
+    if(exportState.navPressed){
+      document.querySelectorAll('.view-tab').forEach((tab,index)=>tab.setAttribute('aria-pressed',exportState.navPressed[index]||'false'));
+      exportState.navPressed=null
+    }
+    capturePageView(`guide:${state.view}`);
   }
   const MAP_BOUNDS=[[-81.75,28.25],[-80.7,28.9]];
   function mapPlaces(){return filtered().filter(p=>Number.isFinite(p.lat)&&Number.isFinite(p.lng))}
@@ -1489,7 +1485,7 @@ function filtered(){
   function districtKeyOf(p){if(p.district_id)return p.district_id;for(const d of DISTRICTS){if((d.match||[]).includes(p.district))return d.key;}return null;}
 let pendingGroups=null,groupObserver=null;
 function groupedListHtml(list){const byKey=new Map([...DISTRICTS,...AREAS].map(d=>[d.key,[]]));const rest=[];for(const p of list){const k=districtKeyOf(p);if(k&&byKey.has(k))byKey.get(k).push(p);else rest.push(p);}const sections=[];let n=0;for(const d of [...DISTRICTS,...AREAS]){const items=byKey.get(d.key);if(!items.length)continue;sections.push({key:d.key,name:d.name,items:items,start:n});n+=items.length;}if(rest.length){const byLabel=new Map();for(const p of rest){const lab=p.district||'Orlando';if(!byLabel.has(lab))byLabel.set(lab,[]);byLabel.get(lab).push(p);}const labs=[...byLabel.entries()].sort((a,b)=>b[1].length-a[1].length||a[0].localeCompare(b[0]));for(const [lab,items] of labs){sections.push({key:'loc-'+lab.toLowerCase().replace(/[^a-z0-9]+/g,'-'),name:lab,items:items,start:n});n+=items.length;}}pendingGroups=sections;let out='';for(const s of sections){out+='<section class="district-group" aria-label="'+esc(s.name)+'"><h2 class="district-heading" id="dg-'+s.key+'">'+esc(s.name)+' <span class="district-heading-count">'+s.items.length+'</span></h2><div class="district-cards" data-dkey="'+s.key+'"></div></section>';}return out;}
-function fillDistrictSection(key){if(!pendingGroups)return;const s=pendingGroups.find(x=>x.key===key);if(!s||s.done)return;s.done=true;const el=document.querySelector('.district-cards[data-dkey="'+key+'"]');if(el)el.innerHTML=s.items.map((p,i)=>card(p,s.start+i)).join('');}
+function fillDistrictSection(key){if(!pendingGroups)return;const s=pendingGroups.find(x=>x.key===key);if(!s||s.done)return;s.done=true;const el=document.querySelector('.district-cards[data-dkey="'+key+'"]');if(el)el.innerHTML=s.items.map(card).join('');}
 function observeDistrictSections(){if(groupObserver)groupObserver.disconnect();groupObserver=null;const els=document.querySelectorAll('.district-cards[data-dkey]');if(!els.length||!('IntersectionObserver' in window)){for(const el of els)fillDistrictSection(el.dataset.dkey);return;}const openKey=state.open?districtKeyOf(PLACES.find(p=>p.id===state.open)||{}):null;groupObserver=new IntersectionObserver(entries=>{for(const e of entries){if(e.isIntersecting){fillDistrictSection(e.target.dataset.dkey);groupObserver.unobserve(e.target);}}},{rootMargin:'900px'});els.forEach((el,i)=>{const k=el.dataset.dkey;if(i===0||(openKey&&k===openKey))fillDistrictSection(k);else groupObserver.observe(el);});}
 function buildDistrictChoice(){
   const select=$('#districtChoice')
@@ -1520,7 +1516,7 @@ function render(){
     $('#filterNote').textContent=notes.join(' · ')||'All of Greater Orlando';
     if(exportState.pdfApplied)renderPrintSheet(exportList(),DEFAULT_EXPORT_FIELDS,exportScopeLabel());
     const grouped=isDefaultBrowse();$('#venueList').innerHTML=(list.length?inkindBanner():'')+(grouped?groupedListHtml(list):list.map(card).join(''));syncDistrictChoice();if(grouped)observeDistrictSections();$('#venueList').hidden=state.view==='map';$('#empty').hidden=state.view==='map'||list.length>0;
-    if(!$('#exportLayer').hidden)renderExportPreview();
+    if($('#exportLayer').open)renderExportPreview();
     $('#picksFilter').setAttribute('aria-pressed',String(state.collection==='picks'));
     document.querySelectorAll('[data-district]').forEach(card=>card.setAttribute('aria-pressed',String(card.dataset.district===state.district)));
     document.querySelectorAll('[data-category-chip]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.categoryChip===state.category)));
@@ -1559,7 +1555,7 @@ function render(){
     const openPicks=e.target.closest('[data-open-picks]');
     if(openPicks){showPicksList();return}
     const copyPlace=e.target.closest('[data-copy-place]');
-    if(copyPlace){const p=PLACES.find(place=>place.id===copyPlace.dataset.copyPlace);if(p){copyText(venueMarkdown(p),`${p.name} copied for AI`)}return}
+    if(copyPlace){const p=PLACES.find(place=>place.id===copyPlace.dataset.copyPlace);if(p){copyText(venueMarkdown(p),`${p.name} copied`)}return}
     const historyLink=e.target.closest('[data-history-link]');
     if(historyLink){openFlashbacks(historyLink.dataset.historyLink);return}
     const pick=e.target.closest('[data-pick-place]');
@@ -1591,7 +1587,9 @@ function render(){
   document.querySelectorAll('[data-category-chip]').forEach(button=>button.addEventListener('click',()=>{const isActive=button.getAttribute('aria-pressed')==='true'&&button.dataset.categoryChip!=='all';resetAskLocal();state.category=isActive?'all':button.dataset.categoryChip;state.open=null;setViewMode('list');render();requestAnimationFrame(()=>$('.summary').scrollIntoView({block:'start'}))}));
   $('#mapEntry')?.addEventListener('click',()=>{setViewMode('map');requestAnimationFrame(()=>$('#mapPanel').scrollIntoView({block:'start'}))});
   $('#copyCurrentView').addEventListener('click',()=>{const list=filtered(),scope=`Current view · ${$('#filterNote').textContent||'All of Greater Orlando'}`;if(list.length)copyText(listMarkdown(list,DEFAULT_EXPORT_FIELDS,scope),`${list.length} ${list.length===1?'venue':'venues'} copied.`);else showCopyStatus('No places match the current view. Broaden your search or filters.');});
-  $('#closeExport').addEventListener('click',closeExportCenter);$('#exportBackdrop').addEventListener('click',closeExportCenter);
+  $('#closeExport').addEventListener('click',closeExportCenter);
+  $('#exportLayer').addEventListener('click',e=>{if(e.target===e.currentTarget)closeExportCenter()});
+  $('#exportLayer').addEventListener('cancel',e=>{e.preventDefault();closeExportCenter()});
   document.querySelectorAll('[name="exportScope"]').forEach(input=>input.addEventListener('change',()=>{
     exportState.scope=input.value;exportState.pdfApplied=false;
     if(input.value==='picks'){resetFilters();state.collection='picks';setViewMode('list');render()}
@@ -1602,10 +1600,8 @@ function render(){
   $('#runExport').addEventListener('click',()=>{
     const list=exportList();if(!list.length){showCopyStatus('There are no places to export.');return}
     if(exportState.format==='pdf'){exportState.pdfApplied=true;renderPrintSheet(list,DEFAULT_EXPORT_FIELDS,exportScopeLabel());closeExportCenter();showCopyStatus('PDF layout ready. Use your browser menu: Print → Save as PDF.');return}
-    copyText(listMarkdown(list,DEFAULT_EXPORT_FIELDS,exportScopeLabel()),`${list.length} ${list.length===1?'venue':'venues'} copied for AI.`);
+    copyText(listMarkdown(list,DEFAULT_EXPORT_FIELDS,exportScopeLabel()),`${list.length} ${list.length===1?'venue':'venues'} copied.`);
   });
-  $('#exportDialog').addEventListener('keydown',e=>{if(e.key!=='Tab')return;const focusable=Array.from($('#exportDialog').querySelectorAll('button:not([disabled]),input:not([disabled]),summary')).filter(el=>el.offsetParent!==null);if(!focusable.length)return;const first=focusable[0],last=focusable[focusable.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}});
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#exportLayer').hidden)closeExportCenter()});
   $('#fallbackList').addEventListener('click',()=>setViewMode('list'));
   $('#retryMap').addEventListener('click',retryMap);
   $('#fitMap').addEventListener('click',fitMapToPlaces);

@@ -12,7 +12,7 @@ body[data-page=edm] header.hero .hero-in .sub {max-width:49ch;margin:26px 0 16px
 body[data-page=edm] header.hero .fine {max-width:65ch;font-size:14px;color:#d3e3de}
 body[data-page=edm] header.hero .anchor-nav a {color:#fffaef;background:#0e201cc9;border:1px solid #fff4}
 body[data-page=edm] header.hero .anchor-nav a:hover {color:#8ef3d4;border-color:currentColor}
-.fx-toggle {position:absolute;bottom:24px;right:max(92px,5%);font:700 13px var(--wa-font);color:#fff;background:#051511aa;cursor:pointer;border:1px solid #fff5;border-radius:40px;padding:12px 19px}
+.fx-toggle {position:absolute;bottom:24px;right:max(92px,5%);font:700 13px var(--wa-font);color:#fff;background:#051511aa;cursor:pointer;border:1px solid #fff5;border-radius:var(--wa-radius);padding:12px 19px}
 body[data-page=edm] #rooms .wk {font:700 clamp(23px,2.1vw,30px) var(--wa-display);letter-spacing:-.03em;margin:42px 0 12px;color:var(--wa-ink);text-transform:none}
 body[data-page=edm] #rooms .card {position:relative;border:0;border-top:1px solid var(--wa-rule);border-radius:0;padding:21px 50px 21px 0;background:none}
 body[data-page=edm] #rooms .card h3 {font-size:22px}
@@ -28,7 +28,7 @@ body[data-page=edm] #rooms .cards {display:block;margin:0}
 .music-library>div:nth-child(2) {position:relative}
 .music-library span {font:750 12px var(--wa-font);letter-spacing:.16em;text-transform:uppercase}
 .music-library h2 {font:750 clamp(38px,5vw,74px)/1 var(--wa-display);letter-spacing:-.05em;margin:12px 0 25px;color:white}
-.music-library a {display:inline-flex;align-items:center;gap:12px;color:#051914;background:#9effdf;border-radius:30px;padding:13px 21px;text-decoration:none;font:750 15px var(--wa-font)}
+.music-library a {display:inline-flex;align-items:center;gap:12px;color:#051914;background:#9effdf;border-radius:var(--wa-radius);padding:13px 21px;text-decoration:none;font:750 15px var(--wa-font)}
 .music-library a:hover {background:#fff}
 body[data-page=edm] .hero-in .hero-brand {font-weight:650}
 .music-library .fx-toggle {right:20px;bottom:20px}
